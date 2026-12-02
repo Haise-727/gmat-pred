@@ -87,6 +87,36 @@ class TrajectoryLSTM(nn.Module):
         return out
 
 
+class TrajectoryLSTMMultitask(nn.Module):
+    """
+    The LSTM with the same interface as TrajectoryTransformer.forward_multitask:
+    takes (x, key-padding mask), returns (outcome logit, failure-mode logits).
+    Lets per_planet_train.train_planet train an LSTM under exactly the same
+    scaling, sampling and loss as the Transformer (used for the LSTM-under-grouped
+    scaling control).
+    """
+
+    def __init__(self, input_dim: int, hidden_dim: int = 128, num_layers: int = 2,
+                 dropout: float = 0.1, aux_dim: int = 8):
+        super().__init__()
+        self.embedding = nn.Sequential(nn.Linear(input_dim, hidden_dim), nn.ReLU(), nn.Dropout(dropout))
+        self.lstm = nn.LSTM(hidden_dim, hidden_dim, num_layers=num_layers, batch_first=True,
+                            dropout=dropout if num_layers > 1 else 0)
+        self.fc = nn.Sequential(nn.Linear(hidden_dim, hidden_dim // 2), nn.GELU(), nn.Dropout(dropout),
+                                nn.Linear(hidden_dim // 2, 1))
+        self.aux_dim = aux_dim
+        self.fc_aux = nn.Sequential(nn.Linear(hidden_dim, hidden_dim // 2), nn.GELU(), nn.Dropout(dropout),
+                                    nn.Linear(hidden_dim // 2, aux_dim))
+
+    def forward_multitask(self, x: torch.Tensor, mask: torch.Tensor = None):
+        lengths = (~mask).sum(dim=1) if mask is not None else torch.full((x.size(0),), x.size(1), device=x.device)
+        packed = nn.utils.rnn.pack_padded_sequence(self.embedding(x), lengths.cpu(), batch_first=True,
+                                                   enforce_sorted=False)
+        _, (hn, _) = self.lstm(packed)
+        last = hn[-1]
+        return self.fc(last).squeeze(1), self.fc_aux(last)
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 # 2. Transformer Architecture
 # ═══════════════════════════════════════════════════════════════════════════

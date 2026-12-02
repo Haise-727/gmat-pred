@@ -42,7 +42,7 @@ import torch.nn as nn
 from sklearn.metrics import f1_score, roc_auc_score
 
 from src.ml.dataset import FEATURE_COLS
-from src.ml.model import TrajectoryTransformer
+from src.ml.model import TrajectoryLSTMMultitask, TrajectoryTransformer
 from src.ml.splits import train_val_test
 from src.ml.planet_config import (
     FAILURE_NAMES, N_FAILURE_CLASSES, OPERATING_FRAC, SERVING_TARGETS,
@@ -227,7 +227,9 @@ def train_planet(planet: str, data_dir: Path, out_dir: Path,
                  epochs: int = 60, batch_size: int = 128, lr: float = 1e-3,
                  seed: int = 42, device=None, mode_alpha: float = 0.5,
                  norm_mode: str = "per-timestep",
-                 norm_stats: tuple[np.ndarray, np.ndarray] | None = None) -> dict:
+                 norm_stats: tuple[np.ndarray, np.ndarray] | None = None,
+                 arch: str = "transformer") -> dict:
+    """arch="lstm" trains TrajectoryLSTMMultitask under the same scaling, sampling and loss."""
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     d = np.load(data_dir / f"{planet}.npz")
     X, y, ft, lengths = d["X"], d["y"], d["failure_type"], d["lengths"]
@@ -248,9 +250,12 @@ def train_planet(planet: str, data_dir: Path, out_dir: Path,
     ft_t = torch.from_numpy(ft.astype(np.int64))
 
     torch.manual_seed(seed)
-    model = TrajectoryTransformer(
-        input_dim=F, output_dim=1, task="binary", aux_dim=N_FAILURE_CLASSES,
-    ).to(device)
+    if arch == "lstm":
+        model = TrajectoryLSTMMultitask(input_dim=F, aux_dim=N_FAILURE_CLASSES).to(device)
+    else:
+        model = TrajectoryTransformer(
+            input_dim=F, output_dim=1, task="binary", aux_dim=N_FAILURE_CLASSES,
+        ).to(device)
 
     n_pos = int((y[tr] == 1).sum())
     n_neg = int((y[tr] == 0).sum())
@@ -377,6 +382,7 @@ def train_planet(planet: str, data_dir: Path, out_dir: Path,
         },
         "mode_alpha": mode_alpha,
         "norm_mode": norm_mode,
+        "arch": arch,
         "failure_classes": {str(k): v for k, v in FAILURE_NAMES.items()},
         "aux_dim": N_FAILURE_CLASSES,
     }
