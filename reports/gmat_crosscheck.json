@@ -1,0 +1,2264 @@
+{
+ "sample_sim_ids": [
+  2548,
+  2783,
+  3414,
+  4450,
+  7192,
+  9903,
+  11544,
+  12675,
+  15336,
+  16634,
+  18296,
+  19648,
+  20052,
+  21314,
+  24996,
+  28211,
+  28731,
+  29122,
+  35782,
+  36248,
+  36839,
+  37756,
+  38970,
+  39444,
+  42662,
+  44413,
+  45140,
+  46290,
+  48231,
+  49167,
+  53410,
+  56221,
+  57001,
+  57924,
+  58073,
+  59950,
+  60971,
+  61923,
+  62006,
+  66918,
+  68817,
+  69687,
+  70356,
+  70439,
+  71146,
+  74447,
+  76122,
+  78570
+ ],
+ "test0_reproducibility": {
+  "n": 48,
+  "label_and_type_match": 48,
+  "max_rel_diff_closest_approach": 0.00043468951553645384,
+  "runs": [
+   {
+    "sim_id": 2548,
+    "target": "mercury",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 2920.745321912673,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 2920.745321912673
+   },
+   {
+    "sim_id": 2783,
+    "target": "mercury",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 2904.5834853754814,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 2904.5834853754814
+   },
+   {
+    "sim_id": 3414,
+    "target": "mercury",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 2892.884272743097,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 2892.884272743097
+   },
+   {
+    "sim_id": 4450,
+    "target": "mercury",
+    "label": 0,
+    "failure_type": "missed_target",
+    "min_target_rmag": 31468.41602287016,
+    "stored_label": 0,
+    "stored_failure_type": "missed_target",
+    "stored_min_target_rmag": 31468.41602287016
+   },
+   {
+    "sim_id": 7192,
+    "target": "mercury",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 15500.651841378804,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 15500.651841378804
+   },
+   {
+    "sim_id": 9903,
+    "target": "mercury",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 23838.680396145675,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 23838.680396145675
+   },
+   {
+    "sim_id": 11544,
+    "target": "venus",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 6225.483454010539,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 6225.483454010539
+   },
+   {
+    "sim_id": 12675,
+    "target": "venus",
+    "label": 0,
+    "failure_type": "surface_impact",
+    "min_target_rmag": 6146.494023592763,
+    "stored_label": 0,
+    "stored_failure_type": "surface_impact",
+    "stored_min_target_rmag": 6146.494023592763
+   },
+   {
+    "sim_id": 15336,
+    "target": "venus",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 56927.44677552707,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 56927.44677552707
+   },
+   {
+    "sim_id": 16634,
+    "target": "venus",
+    "label": 0,
+    "failure_type": "surface_impact",
+    "min_target_rmag": 497.9920245566159,
+    "stored_label": 0,
+    "stored_failure_type": "surface_impact",
+    "stored_min_target_rmag": 497.9920245566159
+   },
+   {
+    "sim_id": 18296,
+    "target": "venus",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 48789.085157972375,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 48789.085157972375
+   },
+   {
+    "sim_id": 19648,
+    "target": "venus",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 37054.730345957985,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 37054.730345957985
+   },
+   {
+    "sim_id": 20052,
+    "target": "mars",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 3595.20917375223,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 3595.20917375223
+   },
+   {
+    "sim_id": 21314,
+    "target": "mars",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 3686.6228954674552,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 3686.6228954674552
+   },
+   {
+    "sim_id": 24996,
+    "target": "mars",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 7355.102007637013,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 7355.102007637013
+   },
+   {
+    "sim_id": 28211,
+    "target": "mars",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 31005.387421548065,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 31005.387421548065
+   },
+   {
+    "sim_id": 28731,
+    "target": "mars",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 7837.676898847121,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 7837.676898847121
+   },
+   {
+    "sim_id": 29122,
+    "target": "mars",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 20868.542250742175,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 20868.542250742175
+   },
+   {
+    "sim_id": 35782,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 178056.86568757458,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 178056.86568757458
+   },
+   {
+    "sim_id": 36248,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 488893.77113978326,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 488893.77113978326
+   },
+   {
+    "sim_id": 36839,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 393599.94887038413,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 393599.94887038413
+   },
+   {
+    "sim_id": 37756,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 1661050.746963373,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 1661050.746963373
+   },
+   {
+    "sim_id": 38970,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 414124.59020071896,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 414124.59020071896
+   },
+   {
+    "sim_id": 39444,
+    "target": "jupiter",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 2329102.8047834323,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 2329102.8047834323
+   },
+   {
+    "sim_id": 42662,
+    "target": "saturn",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 60578.4717881052,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 60578.4717881052
+   },
+   {
+    "sim_id": 44413,
+    "target": "saturn",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 1838301.8386468664,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 1838301.8386468664
+   },
+   {
+    "sim_id": 45140,
+    "target": "saturn",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 4173488.4297440024,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 4173488.4297440024
+   },
+   {
+    "sim_id": 46290,
+    "target": "saturn",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 2970285.80171913,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 2970285.80171913
+   },
+   {
+    "sim_id": 48231,
+    "target": "saturn",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 1020607.2436394708,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 1020607.2436394708
+   },
+   {
+    "sim_id": 49167,
+    "target": "saturn",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 1556326.186466259,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 1556326.186466259
+   },
+   {
+    "sim_id": 53410,
+    "target": "moon",
+    "label": 0,
+    "failure_type": "surface_impact",
+    "min_target_rmag": 1096.632417939579,
+    "stored_label": 0,
+    "stored_failure_type": "surface_impact",
+    "stored_min_target_rmag": 1096.9429166576776
+   },
+   {
+    "sim_id": 56221,
+    "target": "moon",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 2095.912647602948,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 2095.9175034571276
+   },
+   {
+    "sim_id": 57001,
+    "target": "moon",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 4046.637501829205,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 4046.859673115075
+   },
+   {
+    "sim_id": 57924,
+    "target": "moon",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 2359.8613805157393,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 2360.449947609477
+   },
+   {
+    "sim_id": 58073,
+    "target": "moon",
+    "label": 0,
+    "failure_type": "surface_impact",
+    "min_target_rmag": 1730.5109091119002,
+    "stored_label": 0,
+    "stored_failure_type": "surface_impact",
+    "stored_min_target_rmag": 1731.2634711914584
+   },
+   {
+    "sim_id": 59950,
+    "target": "moon",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 2618.3715156648277,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 2618.6824544685905
+   },
+   {
+    "sim_id": 60971,
+    "target": "uranus",
+    "label": 0,
+    "failure_type": "surface_impact",
+    "min_target_rmag": 25658.269463423723,
+    "stored_label": 0,
+    "stored_failure_type": "surface_impact",
+    "stored_min_target_rmag": 25658.269463423723
+   },
+   {
+    "sim_id": 61923,
+    "target": "uranus",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 25720.41432924126,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 25720.41432924126
+   },
+   {
+    "sim_id": 62006,
+    "target": "uranus",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 25746.556043131426,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 25746.556043131426
+   },
+   {
+    "sim_id": 66918,
+    "target": "uranus",
+    "label": 0,
+    "failure_type": "missed_target",
+    "min_target_rmag": 11908551.077089336,
+    "stored_label": 0,
+    "stored_failure_type": "missed_target",
+    "stored_min_target_rmag": 11908551.077089336
+   },
+   {
+    "sim_id": 68817,
+    "target": "uranus",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 5244528.978228199,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 5244528.978228199
+   },
+   {
+    "sim_id": 69687,
+    "target": "uranus",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 2643163.332018513,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 2643163.332018513
+   },
+   {
+    "sim_id": 70356,
+    "target": "neptune",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 24979.019047144495,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 24979.01904708876
+   },
+   {
+    "sim_id": 70439,
+    "target": "neptune",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 25021.653024172345,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 25021.653024172345
+   },
+   {
+    "sim_id": 71146,
+    "target": "neptune",
+    "label": 1,
+    "failure_type": "success",
+    "min_target_rmag": 24984.699731661163,
+    "stored_label": 1,
+    "stored_failure_type": "success",
+    "stored_min_target_rmag": 24984.699733588714
+   },
+   {
+    "sim_id": 74447,
+    "target": "neptune",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 7468429.336856423,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 7468429.336856344
+   },
+   {
+    "sim_id": 76122,
+    "target": "neptune",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 5790915.1457335735,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 5790915.1457335735
+   },
+   {
+    "sim_id": 78570,
+    "target": "neptune",
+    "label": 0,
+    "failure_type": "orbit_too_high",
+    "min_target_rmag": 6596671.284484969,
+    "stored_label": 0,
+    "stored_failure_type": "orbit_too_high",
+    "stored_min_target_rmag": 6596671.284484969
+   }
+  ],
+  "seconds": 216.2
+ },
+ "test1_integrator_vs_gmat": {
+  "forces": "Earth point mass (mu 398600.4418 ours, GMAT default for Earth)",
+  "horizon_days": 2,
+  "gmat_integrator": "PrinceDormand78, accuracy 1e-12, 60 s steps",
+  "n": 48,
+  "max_pos_err_km": 0.2817855812251548,
+  "runs": [
+   {
+    "sim_id": 2548,
+    "target": "mercury",
+    "max_pos_err_km": 0.14355561678339612,
+    "pos_err_at_2d_km": 0.14355561678339612,
+    "dist_at_2d_km": 1822189.7528184557
+   },
+   {
+    "sim_id": 2783,
+    "target": "mercury",
+    "max_pos_err_km": 0.1435556279465679,
+    "pos_err_at_2d_km": 0.1435556279465679,
+    "dist_at_2d_km": 1822189.8357738368
+   },
+   {
+    "sim_id": 3414,
+    "target": "mercury",
+    "max_pos_err_km": 0.14355559497706782,
+    "pos_err_at_2d_km": 0.14355559497706782,
+    "dist_at_2d_km": 1822190.011653717
+   },
+   {
+    "sim_id": 4450,
+    "target": "mercury",
+    "max_pos_err_km": 0.14355644108697801,
+    "pos_err_at_2d_km": 0.14355644108697801,
+    "dist_at_2d_km": 1821537.6211286325
+   },
+   {
+    "sim_id": 7192,
+    "target": "mercury",
+    "max_pos_err_km": 0.14355678172607977,
+    "pos_err_at_2d_km": 0.14355678172607977,
+    "dist_at_2d_km": 1822453.3777071128
+   },
+   {
+    "sim_id": 9903,
+    "target": "mercury",
+    "max_pos_err_km": 0.1435550967962787,
+    "pos_err_at_2d_km": 0.1435550967962787,
+    "dist_at_2d_km": 1822002.4800891485
+   },
+   {
+    "sim_id": 11544,
+    "target": "venus",
+    "max_pos_err_km": 0.08295894323221005,
+    "pos_err_at_2d_km": 0.08295894323221005,
+    "dist_at_2d_km": 804619.6485827987
+   },
+   {
+    "sim_id": 12675,
+    "target": "venus",
+    "max_pos_err_km": 0.08295893269239826,
+    "pos_err_at_2d_km": 0.08295893269239826,
+    "dist_at_2d_km": 804621.8171675487
+   },
+   {
+    "sim_id": 15336,
+    "target": "venus",
+    "max_pos_err_km": 0.08296580819413281,
+    "pos_err_at_2d_km": 0.08296580819413281,
+    "dist_at_2d_km": 805680.7096411637
+   },
+   {
+    "sim_id": 16634,
+    "target": "venus",
+    "max_pos_err_km": 0.08295667473960962,
+    "pos_err_at_2d_km": 0.08295667473960962,
+    "dist_at_2d_km": 804711.8711800402
+   },
+   {
+    "sim_id": 18296,
+    "target": "venus",
+    "max_pos_err_km": 0.0829670584294437,
+    "pos_err_at_2d_km": 0.0829670584294437,
+    "dist_at_2d_km": 805604.7092492658
+   },
+   {
+    "sim_id": 19648,
+    "target": "venus",
+    "max_pos_err_km": 0.08297102774430244,
+    "pos_err_at_2d_km": 0.08297102774430244,
+    "dist_at_2d_km": 805177.6202071675
+   },
+   {
+    "sim_id": 20052,
+    "target": "mars",
+    "max_pos_err_km": 0.10920159194752008,
+    "pos_err_at_2d_km": 0.10920159194752008,
+    "dist_at_2d_km": 1424644.4683464156
+   },
+   {
+    "sim_id": 21314,
+    "target": "mars",
+    "max_pos_err_km": 0.10920161700243089,
+    "pos_err_at_2d_km": 0.10920161700243089,
+    "dist_at_2d_km": 1424642.5109339505
+   },
+   {
+    "sim_id": 24996,
+    "target": "mars",
+    "max_pos_err_km": 0.10920288186014111,
+    "pos_err_at_2d_km": 0.10920288186014111,
+    "dist_at_2d_km": 1424363.931400875
+   },
+   {
+    "sim_id": 28211,
+    "target": "mars",
+    "max_pos_err_km": 0.10920140544277576,
+    "pos_err_at_2d_km": 0.10920140544277576,
+    "dist_at_2d_km": 1424132.573773211
+   },
+   {
+    "sim_id": 28731,
+    "target": "mars",
+    "max_pos_err_km": 0.10920069275641099,
+    "pos_err_at_2d_km": 0.10920069275641099,
+    "dist_at_2d_km": 1424597.8870851703
+   },
+   {
+    "sim_id": 29122,
+    "target": "mars",
+    "max_pos_err_km": 0.10920135852906569,
+    "pos_err_at_2d_km": 0.10920135852906569,
+    "dist_at_2d_km": 1424870.804592275
+   },
+   {
+    "sim_id": 35782,
+    "target": "jupiter",
+    "max_pos_err_km": 0.11133463473987423,
+    "pos_err_at_2d_km": 0.11133463473987423,
+    "dist_at_2d_km": 1463834.144369723
+   },
+   {
+    "sim_id": 36248,
+    "target": "jupiter",
+    "max_pos_err_km": 0.11133465533988678,
+    "pos_err_at_2d_km": 0.11133465533988678,
+    "dist_at_2d_km": 1466959.2940385453
+   },
+   {
+    "sim_id": 36839,
+    "target": "jupiter",
+    "max_pos_err_km": 0.11133540250113783,
+    "pos_err_at_2d_km": 0.11133540250113783,
+    "dist_at_2d_km": 1465536.5400161827
+   },
+   {
+    "sim_id": 37756,
+    "target": "jupiter",
+    "max_pos_err_km": 0.1113392258646568,
+    "pos_err_at_2d_km": 0.1113392258646568,
+    "dist_at_2d_km": 1470440.7285602444
+   },
+   {
+    "sim_id": 38970,
+    "target": "jupiter",
+    "max_pos_err_km": 0.11133828234300358,
+    "pos_err_at_2d_km": 0.11133828234300358,
+    "dist_at_2d_km": 1460927.2152065802
+   },
+   {
+    "sim_id": 39444,
+    "target": "jupiter",
+    "max_pos_err_km": 0.11133812338251353,
+    "pos_err_at_2d_km": 0.11133812338251353,
+    "dist_at_2d_km": 1469717.4362686572
+   },
+   {
+    "sim_id": 42662,
+    "target": "saturn",
+    "max_pos_err_km": 0.15903467110489278,
+    "pos_err_at_2d_km": 0.15903467110489278,
+    "dist_at_2d_km": 1965971.589368994
+   },
+   {
+    "sim_id": 44413,
+    "target": "saturn",
+    "max_pos_err_km": 0.1590248701924603,
+    "pos_err_at_2d_km": 0.1590248701924603,
+    "dist_at_2d_km": 1968038.064028618
+   },
+   {
+    "sim_id": 45140,
+    "target": "saturn",
+    "max_pos_err_km": 0.15769666163959975,
+    "pos_err_at_2d_km": 0.15769666163959975,
+    "dist_at_2d_km": 1962308.5634983398
+   },
+   {
+    "sim_id": 46290,
+    "target": "saturn",
+    "max_pos_err_km": 0.15902348695767238,
+    "pos_err_at_2d_km": 0.15902348695767238,
+    "dist_at_2d_km": 1968910.3095137894
+   },
+   {
+    "sim_id": 48231,
+    "target": "saturn",
+    "max_pos_err_km": 0.15768800337190503,
+    "pos_err_at_2d_km": 0.15768800337190503,
+    "dist_at_2d_km": 1963438.4085973508
+   },
+   {
+    "sim_id": 49167,
+    "target": "saturn",
+    "max_pos_err_km": 0.15768533632345536,
+    "pos_err_at_2d_km": 0.15768533632345536,
+    "dist_at_2d_km": 1964476.827414964
+   },
+   {
+    "sim_id": 53410,
+    "target": "moon",
+    "max_pos_err_km": 0.004510647602654229,
+    "pos_err_at_2d_km": 0.004510647602654229,
+    "dist_at_2d_km": 377895.03530738235
+   },
+   {
+    "sim_id": 56221,
+    "target": "moon",
+    "max_pos_err_km": 0.004480361059281406,
+    "pos_err_at_2d_km": 0.004480361059281406,
+    "dist_at_2d_km": 381770.50780585187
+   },
+   {
+    "sim_id": 57001,
+    "target": "moon",
+    "max_pos_err_km": 0.004464555995911974,
+    "pos_err_at_2d_km": 0.004464555995911974,
+    "dist_at_2d_km": 383805.0370391048
+   },
+   {
+    "sim_id": 57924,
+    "target": "moon",
+    "max_pos_err_km": 0.004489144247310667,
+    "pos_err_at_2d_km": 0.004489144247310667,
+    "dist_at_2d_km": 380635.8346914409
+   },
+   {
+    "sim_id": 58073,
+    "target": "moon",
+    "max_pos_err_km": 0.004491839096456443,
+    "pos_err_at_2d_km": 0.004491839096456443,
+    "dist_at_2d_km": 380287.44307478616
+   },
+   {
+    "sim_id": 59950,
+    "target": "moon",
+    "max_pos_err_km": 0.004470576876266563,
+    "pos_err_at_2d_km": 0.004470576876266563,
+    "dist_at_2d_km": 383059.3827875155
+   },
+   {
+    "sim_id": 60971,
+    "target": "uranus",
+    "max_pos_err_km": 0.27997876822310397,
+    "pos_err_at_2d_km": 0.27997876822310397,
+    "dist_at_2d_km": 2665970.928205893
+   },
+   {
+    "sim_id": 61923,
+    "target": "uranus",
+    "max_pos_err_km": 0.2799787243012497,
+    "pos_err_at_2d_km": 0.2799787243012497,
+    "dist_at_2d_km": 2665971.7640269436
+   },
+   {
+    "sim_id": 62006,
+    "target": "uranus",
+    "max_pos_err_km": 0.2799787086643355,
+    "pos_err_at_2d_km": 0.2799787086643355,
+    "dist_at_2d_km": 2665972.092660524
+   },
+   {
+    "sim_id": 66918,
+    "target": "uranus",
+    "max_pos_err_km": 0.2800127246110716,
+    "pos_err_at_2d_km": 0.2800127246110716,
+    "dist_at_2d_km": 2664134.6115805553
+   },
+   {
+    "sim_id": 68817,
+    "target": "uranus",
+    "max_pos_err_km": 0.2817855812251548,
+    "pos_err_at_2d_km": 0.2817855812251548,
+    "dist_at_2d_km": 2668384.4913097485
+   },
+   {
+    "sim_id": 69687,
+    "target": "uranus",
+    "max_pos_err_km": 0.2799939354324458,
+    "pos_err_at_2d_km": 0.2799939354324458,
+    "dist_at_2d_km": 2665213.822616115
+   },
+   {
+    "sim_id": 70356,
+    "target": "neptune",
+    "max_pos_err_km": 0.08851574964148148,
+    "pos_err_at_2d_km": 0.08851574964148148,
+    "dist_at_2d_km": 1026853.2539573227
+   },
+   {
+    "sim_id": 70439,
+    "target": "neptune",
+    "max_pos_err_km": 0.08851574682387321,
+    "pos_err_at_2d_km": 0.08851574682387321,
+    "dist_at_2d_km": 1026853.1879249891
+   },
+   {
+    "sim_id": 71146,
+    "target": "neptune",
+    "max_pos_err_km": 0.0885157587779047,
+    "pos_err_at_2d_km": 0.0885157587779047,
+    "dist_at_2d_km": 1026853.2465101696
+   },
+   {
+    "sim_id": 74447,
+    "target": "neptune",
+    "max_pos_err_km": 0.08851671175737828,
+    "pos_err_at_2d_km": 0.08851671175737828,
+    "dist_at_2d_km": 1025456.6649052987
+   },
+   {
+    "sim_id": 76122,
+    "target": "neptune",
+    "max_pos_err_km": 0.08851571611174937,
+    "pos_err_at_2d_km": 0.08851571611174937,
+    "dist_at_2d_km": 1027821.629582691
+   },
+   {
+    "sim_id": 78570,
+    "target": "neptune",
+    "max_pos_err_km": 0.08852269249457449,
+    "pos_err_at_2d_km": 0.08852269249457449,
+    "dist_at_2d_km": 1020656.188275548
+   }
+  ]
+ },
+ "test2_step_convergence": {
+  "n": 30,
+  "label_and_type_match": 30,
+  "max_rel_pos_err": 0.00010396858140332515,
+  "runs": [
+   {
+    "sim_id": 2548,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     2920.745321912673,
+     2732.001890706071
+    ],
+    "max_pos_err_km": 367.9288241113263,
+    "max_rel_pos_err": 3.216862606400589e-06,
+    "pos_err_at_40pct_km": 3.6412139048707988
+   },
+   {
+    "sim_id": 2783,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     2904.5834853754814,
+     2735.0800341615864
+    ],
+    "max_pos_err_km": 452.6262584123807,
+    "max_rel_pos_err": 3.957415648149907e-06,
+    "pos_err_at_40pct_km": 3.6412137408315406
+   },
+   {
+    "sim_id": 3414,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     2892.884272743097,
+     2689.584651794367
+    ],
+    "max_pos_err_km": 289.14852816656264,
+    "max_rel_pos_err": 2.5279251688385417e-06,
+    "pos_err_at_40pct_km": 3.641213262146092
+   },
+   {
+    "sim_id": 4450,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "missed_target",
+     "missed_target"
+    ],
+    "min_target_rmag": [
+     31468.41602287016,
+     31459.14687011294
+    ],
+    "max_pos_err_km": 13.732705523181654,
+    "max_rel_pos_err": 1.2054207114834322e-07,
+    "pos_err_at_40pct_km": 3.6412858295272086
+   },
+   {
+    "sim_id": 7192,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     15500.651841378804,
+     15486.111742124684
+    ],
+    "max_pos_err_km": 33.99502191088959,
+    "max_rel_pos_err": 2.985382471262864e-07,
+    "pos_err_at_40pct_km": 3.641221921586323
+   },
+   {
+    "sim_id": 9903,
+    "target": "mercury",
+    "rows": [
+     203,
+     203
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     23838.680396145675,
+     23832.158595020996
+    ],
+    "max_pos_err_km": 17.11258117821459,
+    "max_rel_pos_err": 1.5015910436691887e-07,
+    "pos_err_at_40pct_km": 3.6412163338872
+   },
+   {
+    "sim_id": 11544,
+    "target": "venus",
+    "rows": [
+     281,
+     281
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     6225.483454010539,
+     6220.297429408993
+    ],
+    "max_pos_err_km": 9588.561761808673,
+    "max_rel_pos_err": 0.00010226099920387719,
+    "pos_err_at_40pct_km": 2.9545693573804286
+   },
+   {
+    "sim_id": 12675,
+    "target": "venus",
+    "rows": [
+     281,
+     281
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "surface_impact",
+     "surface_impact"
+    ],
+    "min_target_rmag": [
+     6146.494023592763,
+     6144.107283274014
+    ],
+    "max_pos_err_km": 9776.910604781184,
+    "max_rel_pos_err": 0.00010396858140332515,
+    "pos_err_at_40pct_km": 2.9545674037096314
+   },
+   {
+    "sim_id": 15336,
+    "target": "venus",
+    "rows": [
+     281,
+     281
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     56927.44677552707,
+     56929.77808577574
+    ],
+    "max_pos_err_km": 176.87633550507803,
+    "max_rel_pos_err": 2.917101595605634e-06,
+    "pos_err_at_40pct_km": 2.956044755260777
+   },
+   {
+    "sim_id": 16634,
+    "target": "venus",
+    "rows": [
+     180,
+     180
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "surface_impact",
+     "surface_impact"
+    ],
+    "min_target_rmag": [
+     497.9920245566159,
+     481.4603543371155
+    ],
+    "max_pos_err_km": 4.753232171895561,
+    "max_rel_pos_err": 1.1485392834685516e-07,
+    "pos_err_at_40pct_km": 1.8703811202108187
+   },
+   {
+    "sim_id": 18296,
+    "target": "venus",
+    "rows": [
+     281,
+     281
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     48789.085157972375,
+     48791.204895621406
+    ],
+    "max_pos_err_km": 237.20342508407253,
+    "max_rel_pos_err": 3.956155097065579e-06,
+    "pos_err_at_40pct_km": 2.9561240002551714
+   },
+   {
+    "sim_id": 19648,
+    "target": "venus",
+    "rows": [
+     281,
+     281
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     37054.730345957985,
+     37057.07071896624
+    ],
+    "max_pos_err_km": 400.29195301543405,
+    "max_rel_pos_err": 6.84762762551377e-06,
+    "pos_err_at_40pct_km": 2.9564745101541186
+   },
+   {
+    "sim_id": 20052,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     3595.20917375223,
+     3592.868208670844
+    ],
+    "max_pos_err_km": 3443.4460708725287,
+    "max_rel_pos_err": 1.7816824996169002e-05,
+    "pos_err_at_40pct_km": 202.5724508150062
+   },
+   {
+    "sim_id": 21314,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     3686.6228954674552,
+     3684.617639616381
+    ],
+    "max_pos_err_km": 3287.272851294857,
+    "max_rel_pos_err": 1.6959713776236675e-05,
+    "pos_err_at_40pct_km": 193.408568062245
+   },
+   {
+    "sim_id": 24996,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     7355.102007637013,
+     7353.484428501423
+    ],
+    "max_pos_err_km": 893.8297045950661,
+    "max_rel_pos_err": 3.91184123534156e-06,
+    "pos_err_at_40pct_km": 53.20000470769872
+   },
+   {
+    "sim_id": 28211,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     31005.387421548065,
+     31004.921897631302
+    ],
+    "max_pos_err_km": 57.109585170561395,
+    "max_rel_pos_err": 2.596859642029708e-07,
+    "pos_err_at_40pct_km": 7.7207920257361655
+   },
+   {
+    "sim_id": 28731,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     7837.676898847121,
+     7836.88608011456
+    ],
+    "max_pos_err_km": 789.7840459760379,
+    "max_rel_pos_err": 3.468676696750734e-06,
+    "pos_err_at_40pct_km": 47.204189477591825
+   },
+   {
+    "sim_id": 29122,
+    "target": "mars",
+    "rows": [
+     498,
+     498
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     20868.542250742175,
+     20867.888919756104
+    ],
+    "max_pos_err_km": 118.48227129498673,
+    "max_rel_pos_err": 5.353873575851153e-07,
+    "pos_err_at_40pct_km": 9.97467869475818
+   },
+   {
+    "sim_id": 35782,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     178056.86568757458,
+     178051.33773701123
+    ],
+    "max_pos_err_km": 6208.314211672887,
+    "max_rel_pos_err": 5.920665966623513e-06,
+    "pos_err_at_40pct_km": 27.120364118066345
+   },
+   {
+    "sim_id": 36248,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     488893.77113978326,
+     488883.48923610395
+    ],
+    "max_pos_err_km": 3419.2724978909323,
+    "max_rel_pos_err": 3.1619023455702926e-06,
+    "pos_err_at_40pct_km": 27.20824587711849
+   },
+   {
+    "sim_id": 36839,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     393599.94887038413,
+     393593.077836453
+    ],
+    "max_pos_err_km": 4047.9896729958036,
+    "max_rel_pos_err": 3.7426773259436417e-06,
+    "pos_err_at_40pct_km": 27.209854189367245
+   },
+   {
+    "sim_id": 37756,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     1661050.746963373,
+     1661059.4825394587
+    ],
+    "max_pos_err_km": 906.7005620503521,
+    "max_rel_pos_err": 1.3691703625276005e-06,
+    "pos_err_at_40pct_km": 27.29716019981741
+   },
+   {
+    "sim_id": 38970,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     414124.59020071896,
+     414122.53342217964
+    ],
+    "max_pos_err_km": 3901.2994931046383,
+    "max_rel_pos_err": 1.0074909346115474e-05,
+    "pos_err_at_40pct_km": 27.123770342587463
+   },
+   {
+    "sim_id": 39444,
+    "target": "jupiter",
+    "rows": [
+     1916,
+     1916
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     2329102.8047834323,
+     2329110.699574023
+    ],
+    "max_pos_err_km": 554.3672544772037,
+    "max_rel_pos_err": 7.780207848023681e-07,
+    "pos_err_at_40pct_km": 27.20594217352276
+   },
+   {
+    "sim_id": 53410,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "surface_impact",
+     "surface_impact"
+    ],
+    "min_target_rmag": [
+     1096.632417939579,
+     1096.6323328122708
+    ],
+    "max_pos_err_km": 0.13483686423507518,
+    "max_rel_pos_err": 6.272194049609819e-07,
+    "pos_err_at_40pct_km": 0.013170573411473813
+   },
+   {
+    "sim_id": 56221,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     1,
+     1
+    ],
+    "failure_type": [
+     "success",
+     "success"
+    ],
+    "min_target_rmag": [
+     2095.912647602948,
+     2095.882895560367
+    ],
+    "max_pos_err_km": 0.0814350906751234,
+    "max_rel_pos_err": 1.387565772523138e-07,
+    "pos_err_at_40pct_km": 0.008156476305833745
+   },
+   {
+    "sim_id": 57001,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     4046.637501829205,
+     4046.6379652060655
+    ],
+    "max_pos_err_km": 0.032221950755777176,
+    "max_rel_pos_err": 3.783743813735779e-08,
+    "pos_err_at_40pct_km": 0.0040829888067410005
+   },
+   {
+    "sim_id": 57924,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     2359.8613805157393,
+     2359.84914047703
+    ],
+    "max_pos_err_km": 0.06736861180905479,
+    "max_rel_pos_err": 9.541005480889474e-08,
+    "pos_err_at_40pct_km": 0.0073343462721935015
+   },
+   {
+    "sim_id": 58073,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "surface_impact",
+     "surface_impact"
+    ],
+    "min_target_rmag": [
+     1730.5109091119002,
+     1730.5096442789034
+    ],
+    "max_pos_err_km": 0.09299565468282718,
+    "max_rel_pos_err": 1.2956131445581842e-07,
+    "pos_err_at_40pct_km": 0.010194883642871523
+   },
+   {
+    "sim_id": 59950,
+    "target": "moon",
+    "rows": [
+     8641,
+     8641
+    ],
+    "label": [
+     0,
+     0
+    ],
+    "failure_type": [
+     "orbit_too_high",
+     "orbit_too_high"
+    ],
+    "min_target_rmag": [
+     2618.3715156648277,
+     2618.3683698982263
+    ],
+    "max_pos_err_km": 0.05809142442827493,
+    "max_rel_pos_err": 1.0875628850426237e-07,
+    "pos_err_at_40pct_km": 0.005871387654307557
+   }
+  ],
+  "seconds": 343.5
+ },
+ "test3_model_gap_vs_gmat": {
+  "gmat_forces": "Earth, Sun, Luna and the target planet as point masses (GMAT default ephemerides)",
+  "ours": "Earth point mass plus the target on its circular ephemeris",
+  "horizon_days": 30,
+  "epoch": "01 Jan 2026 00:00:00 UTC",
+  "n": 42,
+  "runs": [
+   {
+    "sim_id": 2548,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.76414411252546,
+     "5": 7954.2059041636185,
+     "10": 58668.5494455131,
+     "30": 1515685.2623697745
+    },
+    "rel_err": {
+     "1": 0.0002722291140127281,
+     "5": 0.0017558084295865594,
+     "10": 0.0064882824355529025,
+     "30": 0.05653771564490711
+    }
+   },
+   {
+    "sim_id": 2783,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.76418204149158,
+     "5": 7954.206169877339,
+     "10": 58668.539710273384,
+     "30": 1515684.8791985945
+    },
+    "rel_err": {
+     "1": 0.00027222914321129154,
+     "5": 0.0017558084092883174,
+     "10": 0.0064882810904913,
+     "30": 0.056537701471158316
+    }
+   },
+   {
+    "sim_id": 3414,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.76493537905858,
+     "5": 7954.216461697202,
+     "10": 58668.653431347084,
+     "30": 1515688.0471622592
+    },
+    "rel_err": {
+     "1": 0.0002722299382047767,
+     "5": 0.0017558104935182278,
+     "10": 0.006488292786042554,
+     "30": 0.056537795363416125
+    }
+   },
+   {
+    "sim_id": 4450,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.936596844952,
+     "5": 7953.979534844072,
+     "10": 58668.40111098159,
+     "30": 1515742.582207755
+    },
+    "rel_err": {
+     "1": 0.0002725127935992105,
+     "5": 0.0017563928371067746,
+     "10": 0.006490586856359076,
+     "30": 0.05655696225369823
+    }
+   },
+   {
+    "sim_id": 7192,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.81804527929245,
+     "5": 7955.933995884635,
+     "10": 58688.01751729237,
+     "30": 1516215.5451502844
+    },
+    "rel_err": {
+     "1": 0.0002722491875503822,
+     "5": 0.001755930524292573,
+     "10": 0.0064894526793772,
+     "30": 0.05654715722425631
+    }
+   },
+   {
+    "sim_id": 9903,
+    "target": "mercury",
+    "err_km": {
+     "1": 249.5723522359682,
+     "5": 7951.144800219225,
+     "10": 58637.442402430795,
+     "30": 1514850.4643532883
+    },
+    "rel_err": {
+     "1": 0.00027204755230142566,
+     "5": 0.001755319430880117,
+     "10": 0.006485577983889136,
+     "30": 0.05651675521145866
+    }
+   },
+   {
+    "sim_id": 11544,
+    "target": "venus",
+    "err_km": {
+     "1": 49.62115462695215,
+     "5": 3209.692779882584,
+     "10": 23319.462257984636,
+     "30": 631826.5884568092
+    },
+    "rel_err": {
+     "1": 0.00011734118498804508,
+     "5": 0.001666865260627227,
+     "10": 0.006195505664503928,
+     "30": 0.057538005770193815
+    }
+   },
+   {
+    "sim_id": 12675,
+    "target": "venus",
+    "err_km": {
+     "1": 49.621130126706284,
+     "5": 3209.6887111245105,
+     "10": 23319.501847713436,
+     "30": 631830.1380560899
+    },
+    "rel_err": {
+     "1": 0.00011734084523398304,
+     "5": 0.001666858181277008,
+     "10": 0.00619549670140907,
+     "30": 0.05753811668288702
+    }
+   },
+   {
+    "sim_id": 15336,
+    "target": "venus",
+    "err_km": {
+     "1": 49.65105921891637,
+     "5": 3211.640462670543,
+     "10": 23343.491531714022,
+     "30": 632670.0737853517
+    },
+    "rel_err": {
+     "1": 0.00011727404557185802,
+     "5": 0.0016654498167348987,
+     "10": 0.006192439775687309,
+     "30": 0.05752430642779051
+    }
+   },
+   {
+    "sim_id": 16634,
+    "target": "venus",
+    "err_km": {
+     "1": 49.62489275286459,
+     "5": 3209.9672604616885,
+     "10": 23321.671399680832,
+     "30": 631875.6918052355
+    },
+    "rel_err": {
+     "1": 0.00011733802889473175,
+     "5": 0.0016667967710163854,
+     "10": 0.006195273175715718,
+     "30": 0.05753497299090965
+    }
+   },
+   {
+    "sim_id": 18296,
+    "target": "venus",
+    "err_km": {
+     "1": 49.64382198002832,
+     "5": 3211.0197009580756,
+     "10": 23341.207008653375,
+     "30": 632719.370456202
+    },
+    "rel_err": {
+     "1": 0.00011726682076729283,
+     "5": 0.001665301341160999,
+     "10": 0.006192500080272954,
+     "30": 0.05753362391152638
+    }
+   },
+   {
+    "sim_id": 19648,
+    "target": "venus",
+    "err_km": {
+     "1": 49.65428587787716,
+     "5": 3212.331360946737,
+     "10": 23333.998266448805,
+     "30": 631904.0149079694
+    },
+    "rel_err": {
+     "1": 0.00011734698608186934,
+     "5": 0.0016669583908537778,
+     "10": 0.0061944272646849,
+     "30": 0.057502934818333656
+    }
+   },
+   {
+    "sim_id": 20052,
+    "target": "mars",
+    "err_km": {
+     "1": 255.48620348186338,
+     "5": 6683.134195659446,
+     "10": 46522.26441584406,
+     "30": 1220885.1560734021
+    },
+    "rel_err": {
+     "1": 0.00035400074145170715,
+     "5": 0.0018958586200377317,
+     "10": 0.006622440591274502,
+     "30": 0.05848289472263442
+    }
+   },
+   {
+    "sim_id": 21314,
+    "target": "mars",
+    "err_km": {
+     "1": 255.48674093721877,
+     "5": 6683.1328469636865,
+     "10": 46522.27077996977,
+     "30": 1220885.8286945736
+    },
+    "rel_err": {
+     "1": 0.0003540019565402435,
+     "5": 0.001895860894673022,
+     "10": 0.006622450701705427,
+     "30": 0.05848299205510307
+    }
+   },
+   {
+    "sim_id": 24996,
+    "target": "mars",
+    "err_km": {
+     "1": 255.46900262565268,
+     "5": 6682.1227227289055,
+     "10": 46512.264021483774,
+     "30": 1220635.1763701283
+    },
+    "rel_err": {
+     "1": 0.000354044357183643,
+     "5": 0.0018959549504832922,
+     "10": 0.006622370807888531,
+     "30": 0.05848304393860192
+    }
+   },
+   {
+    "sim_id": 28211,
+    "target": "mars",
+    "err_km": {
+     "1": 255.39195561133295,
+     "5": 6680.735389315775,
+     "10": 46497.382825311164,
+     "30": 1220223.415767727
+    },
+    "rel_err": {
+     "1": 0.000353993208665592,
+     "5": 0.0018958789360807914,
+     "10": 0.006621389474670563,
+     "30": 0.05847497427101943
+    }
+   },
+   {
+    "sim_id": 28731,
+    "target": "mars",
+    "err_km": {
+     "1": 255.43128025179956,
+     "5": 6682.5016630773025,
+     "10": 46515.65088356727,
+     "30": 1220694.7781971914
+    },
+    "rel_err": {
+     "1": 0.00035393584349012225,
+     "5": 0.0018957438902034254,
+     "10": 0.00662173912683964,
+     "30": 0.05847698926462886
+    }
+   },
+   {
+    "sim_id": 29122,
+    "target": "mars",
+    "err_km": {
+     "1": 255.32362066195344,
+     "5": 6682.376880011565,
+     "10": 46513.47730006107,
+     "30": 1220579.585570361
+    },
+    "rel_err": {
+     "1": 0.00035372115983723013,
+     "5": 0.0018953382142635504,
+     "10": 0.006620149135167853,
+     "30": 0.05846256552514782
+    }
+   },
+   {
+    "sim_id": 35782,
+    "target": "jupiter",
+    "err_km": {
+     "1": 280.9683567251966,
+     "5": 6890.281654767618,
+     "10": 52885.27913193256,
+     "30": 1437811.964353167
+    },
+    "rel_err": {
+     "1": 0.00037919959033196136,
+     "5": 0.0018997252885140856,
+     "10": 0.007299276495433093,
+     "30": 0.06521282527871862
+    }
+   },
+   {
+    "sim_id": 36248,
+    "target": "jupiter",
+    "err_km": {
+     "1": 281.2214105489249,
+     "5": 6907.571891043696,
+     "10": 52949.026183709204,
+     "30": 1438208.848620605
+    },
+    "rel_err": {
+     "1": 0.00037875738006749795,
+     "5": 0.0019003524651185469,
+     "10": 0.0072922526925862435,
+     "30": 0.06511206983147304
+    }
+   },
+   {
+    "sim_id": 36839,
+    "target": "jupiter",
+    "err_km": {
+     "1": 281.0921245933458,
+     "5": 6899.867182201682,
+     "10": 52916.29766608836,
+     "30": 1437875.701165952
+    },
+    "rel_err": {
+     "1": 0.00037893951332295403,
+     "5": 0.0019001142549577585,
+     "10": 0.007294953032624748,
+     "30": 0.06515251274198319
+    }
+   },
+   {
+    "sim_id": 37756,
+    "target": "jupiter",
+    "err_km": {
+     "1": 280.70779914536706,
+     "5": 6910.702528634137,
+     "10": 53156.17211456298,
+     "30": 1445000.6759352572
+    },
+    "rel_err": {
+     "1": 0.0003771977258507306,
+     "5": 0.0018965785082115088,
+     "10": 0.00730246148789468,
+     "30": 0.06522380274496371
+    }
+   },
+   {
+    "sim_id": 38970,
+    "target": "jupiter",
+    "err_km": {
+     "1": 280.6734554163217,
+     "5": 6870.547040195327,
+     "10": 52866.96981925514,
+     "30": 1439264.8717840565
+    },
+    "rel_err": {
+     "1": 0.000379531967724996,
+     "5": 0.0018981181831854942,
+     "10": 0.007311298089022782,
+     "30": 0.06537124437865778
+    }
+   },
+   {
+    "sim_id": 39444,
+    "target": "jupiter",
+    "err_km": {
+     "1": 280.7735612722361,
+     "5": 6905.580228243369,
+     "10": 53170.39254105144,
+     "30": 1446081.1409507361
+    },
+    "rel_err": {
+     "1": 0.00037746603575145217,
+     "5": 0.001896115865673069,
+     "10": 0.007307929802312861,
+     "30": 0.06528825450401912
+    }
+   },
+   {
+    "sim_id": 42662,
+    "target": "saturn",
+    "err_km": {
+     "1": 206.36104145618555,
+     "5": 7803.793856134987,
+     "10": 56115.19009504316,
+     "30": 1436988.4662893554
+    },
+    "rel_err": {
+     "1": 0.00020874145569414296,
+     "5": 0.001595943056961657,
+     "10": 0.005757236884977606,
+     "30": 0.050562665773336034
+    }
+   },
+   {
+    "sim_id": 44413,
+    "target": "saturn",
+    "err_km": {
+     "1": 206.62535848816344,
+     "5": 7814.253332959134,
+     "10": 56212.80176766218,
+     "30": 1439404.3205731083
+    },
+    "rel_err": {
+     "1": 0.00020879262337352943,
+     "5": 0.0015963802233880072,
+     "10": 0.005761035731783226,
+     "30": 0.05058894786558876
+    }
+   },
+   {
+    "sim_id": 45140,
+    "target": "saturn",
+    "err_km": {
+     "1": 205.68976454687598,
+     "5": 7782.0854961544765,
+     "10": 55905.673387527684,
+     "30": 1431765.5968320405
+    },
+    "rel_err": {
+     "1": 0.0002084450532329637,
+     "5": 0.0015945211148751604,
+     "10": 0.005746795307997935,
+     "30": 0.05048731450858082
+    }
+   },
+   {
+    "sim_id": 46290,
+    "target": "saturn",
+    "err_km": {
+     "1": 206.75310461001035,
+     "5": 7819.088361022207,
+     "10": 56261.49610766364,
+     "30": 1440641.1703568844
+    },
+    "rel_err": {
+     "1": 0.0002088305318172227,
+     "5": 0.001596649294733246,
+     "10": 0.0057633905111536205,
+     "30": 0.050606616624571395
+    }
+   },
+   {
+    "sim_id": 48231,
+    "target": "saturn",
+    "err_km": {
+     "1": 206.24900552154782,
+     "5": 7794.123371180449,
+     "10": 56027.52558129539,
+     "30": 1434815.9135694855
+    },
+    "rel_err": {
+     "1": 0.0002088932415689121,
+     "5": 0.0015960475444707777,
+     "10": 0.005755801530589229,
+     "30": 0.050554303621184
+    }
+   },
+   {
+    "sim_id": 49167,
+    "target": "saturn",
+    "err_km": {
+     "1": 206.06184296667254,
+     "5": 7794.583547473967,
+     "10": 56026.78869105657,
+     "30": 1434791.9330337672
+    },
+    "rel_err": {
+     "1": 0.0002085950521207486,
+     "5": 0.0015952917811610375,
+     "10": 0.00575268743226311,
+     "30": 0.05052998638413987
+    }
+   },
+   {
+    "sim_id": 60971,
+    "target": "uranus",
+    "err_km": {
+     "1": 169.72702011191618,
+     "5": 9426.204547167146,
+     "10": 67123.00570958719,
+     "30": 1782629.1451391187
+    },
+    "rel_err": {
+     "1": 0.0001270135179865814,
+     "5": 0.0014188858693001995,
+     "10": 0.005073123082976521,
+     "30": 0.046809322114836925
+    }
+   },
+   {
+    "sim_id": 61923,
+    "target": "uranus",
+    "err_km": {
+     "1": 169.72703281320165,
+     "5": 9426.207168647863,
+     "10": 67123.0265614142,
+     "30": 1782629.7470564672
+    },
+    "rel_err": {
+     "1": 0.00012701348794547416,
+     "5": 0.0014188858168169042,
+     "10": 0.005073123058729772,
+     "30": 0.046809323179494544
+    }
+   },
+   {
+    "sim_id": 62006,
+    "target": "uranus",
+    "err_km": {
+     "1": 169.72703779750648,
+     "5": 9426.208199395041,
+     "10": 67123.03476005163,
+     "30": 1782629.9837234342
+    },
+    "rel_err": {
+     "1": 0.00012701347612648344,
+     "5": 0.0014188857961836415,
+     "10": 0.005073123049194745,
+     "30": 0.046809323598135416
+    }
+   },
+   {
+    "sim_id": 66918,
+    "target": "uranus",
+    "err_km": {
+     "1": 170.08896409198462,
+     "5": 9418.2102941589,
+     "10": 67106.16104124225,
+     "30": 1780007.7354208536
+    },
+    "rel_err": {
+     "1": 0.00012737149153689247,
+     "5": 0.0014186588116645764,
+     "10": 0.005075280634790644,
+     "30": 0.04677019204929462
+    }
+   },
+   {
+    "sim_id": 68817,
+    "target": "uranus",
+    "err_km": {
+     "1": 169.92760867545957,
+     "5": 9432.778983357244,
+     "10": 67194.90341058435,
+     "30": 1783793.665189949
+    },
+    "rel_err": {
+     "1": 0.0001270493923399848,
+     "5": 0.0014185823285205916,
+     "10": 0.005073899311976329,
+     "30": 0.04679626394638942
+    }
+   },
+   {
+    "sim_id": 69687,
+    "target": "uranus",
+    "err_km": {
+     "1": 169.79840232048437,
+     "5": 9423.278136546354,
+     "10": 67110.0480700413,
+     "30": 1781789.2697461513
+    },
+    "rel_err": {
+     "1": 0.00012710278110144904,
+     "5": 0.0014188490785312924,
+     "10": 0.005073574742571236,
+     "30": 0.046800064568884386
+    }
+   },
+   {
+    "sim_id": 70356,
+    "target": "neptune",
+    "err_km": {
+     "1": 207.63690502755873,
+     "5": 5260.7793763842365,
+     "10": 31116.25126443799,
+     "30": 809177.1234930928
+    },
+    "rel_err": {
+     "1": 0.0003929231256504597,
+     "5": 0.002098737982607142,
+     "10": 0.006270772614726255,
+     "30": 0.05569096318609495
+    }
+   },
+   {
+    "sim_id": 70439,
+    "target": "neptune",
+    "err_km": {
+     "1": 207.63690931865628,
+     "5": 5260.779308101895,
+     "10": 31116.250006693135,
+     "30": 809177.0916907294
+    },
+    "rel_err": {
+     "1": 0.0003929231573366038,
+     "5": 0.002098738098004421,
+     "10": 0.006270772795870375,
+     "30": 0.055690964730755035
+    }
+   },
+   {
+    "sim_id": 71146,
+    "target": "neptune",
+    "err_km": {
+     "1": 207.63690551167855,
+     "5": 5260.7793686739815,
+     "10": 31116.2511226696,
+     "30": 809177.1199069083
+    },
+    "rel_err": {
+     "1": 0.00039292312922434996,
+     "5": 0.0020987379956179317,
+     "10": 0.00627077263517196,
+     "30": 0.05569096336033446
+    }
+   },
+   {
+    "sim_id": 74447,
+    "target": "neptune",
+    "err_km": {
+     "1": 208.46417317773842,
+     "5": 5267.158762408904,
+     "10": 31146.91601673064,
+     "30": 810177.2642003291
+    },
+    "rel_err": {
+     "1": 0.000394989162859493,
+     "5": 0.0021042914605921077,
+     "10": 0.006285965699224851,
+     "30": 0.05582271080414074
+    }
+   },
+   {
+    "sim_id": 76122,
+    "target": "neptune",
+    "err_km": {
+     "1": 207.9333337047388,
+     "5": 5265.5715182120375,
+     "10": 31163.613225149205,
+     "30": 810502.8953275176
+    },
+    "rel_err": {
+     "1": 0.0003931380276318604,
+     "5": 0.002098549922058106,
+     "10": 0.006273838319484506,
+     "30": 0.05571912221558606
+    }
+   },
+   {
+    "sim_id": 78570,
+    "target": "neptune",
+    "err_km": {
+     "1": 208.05104299987534,
+     "5": 5254.579886027789,
+     "10": 31000.153249973115,
+     "30": 806261.6677952859
+    },
+    "rel_err": {
+     "1": 0.00039593482497420556,
+     "5": 0.0021097237046799433,
+     "10": 0.0062882839964669215,
+     "30": 0.05584110042501077
+    }
+   }
+  ]
+ }
+}
