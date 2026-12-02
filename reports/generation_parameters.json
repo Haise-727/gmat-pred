@@ -1,0 +1,529 @@
+{
+ "source": "earth",
+ "targets": {
+  "mercury": {
+   "nominal": {
+    "TOI_V": 7.385,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 304.875,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.003,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.08,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.00299972,
+     0.00299946
+    ],
+    "dv_N_offset": [
+     -0.00019998,
+     0.00019996
+    ],
+    "dv_B_offset": [
+     -0.00019999,
+     0.00019969
+    ],
+    "RAAN_offset": [
+     -0.01999285,
+     0.01999975
+    ],
+    "AOP_offset": [
+     -0.07996304,
+     0.0799972
+    ],
+    "INC_offset": [
+     -0.00999876,
+     0.009995
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 22031.86855,
+   "target_radius_km": 2439.7,
+   "target_soi_km": 112000.0,
+   "target_distance_km": 91704800.0,
+   "target_period_days": 87.969,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 25424.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 126.56937851810571,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 2
+  },
+  "venus": {
+   "nominal": {
+    "TOI_V": 4.0205,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 39.2,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.003,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.08,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.00299935,
+     0.00299989
+    ],
+    "dv_N_offset": [
+     -0.00019999,
+     0.00019988
+    ],
+    "dv_B_offset": [
+     -0.00019998,
+     0.00019998
+    ],
+    "RAAN_offset": [
+     -0.01999209,
+     0.01999637
+    ],
+    "AOP_offset": [
+     -0.07999561,
+     0.07999156
+    ],
+    "INC_offset": [
+     -0.00999899,
+     0.00999987
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 324858.592,
+   "target_radius_km": 6051.8,
+   "target_soi_km": 616000.0,
+   "target_distance_km": 41439200.0,
+   "target_period_days": 224.701,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 139832.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 175.24348134944077,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 3
+  },
+  "mars": {
+   "nominal": {
+    "TOI_V": 5.8735,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 299.98,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.002,
+    "dv_N": 0.0001,
+    "dv_B": 0.0001,
+    "RAAN": 0.005,
+    "AOP": 0.04,
+    "INC": 0.005
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.00199981,
+     0.00199964
+    ],
+    "dv_N_offset": [
+     -9.999e-05,
+     9.998e-05
+    ],
+    "dv_B_offset": [
+     -9.999e-05,
+     9.985e-05
+    ],
+    "RAAN_offset": [
+     -0.00499821,
+     0.00499994
+    ],
+    "AOP_offset": [
+     -0.03998152,
+     0.0399986
+    ],
+    "INC_offset": [
+     -0.00499938,
+     0.0049975
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 42828.4,
+   "target_radius_km": 3389.5,
+   "target_soi_km": 577000.0,
+   "target_distance_km": 78390400.0,
+   "target_period_days": 687.0,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 130979.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 310.70481378368237,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 5
+  },
+  "jupiter": {
+   "nominal": {
+    "TOI_V": 6.02105,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 314.842125,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.02,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.3,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.01999565,
+     0.0199993
+    ],
+    "dv_N_offset": [
+     -0.00019999,
+     0.00019988
+    ],
+    "dv_B_offset": [
+     -0.00019998,
+     0.00019998
+    ],
+    "RAAN_offset": [
+     -0.01999209,
+     0.01999637
+    ],
+    "AOP_offset": [
+     -0.29998352,
+     0.29996835
+    ],
+    "INC_offset": [
+     -0.00999899,
+     0.00999987
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 126686534.0,
+   "target_radius_km": 71492.0,
+   "target_soi_km": 48200000.0,
+   "target_distance_km": 628768800.0,
+   "target_period_days": 4333.0,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 10941400.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 1197.0619535813128,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 19
+  },
+  "saturn": {
+   "nominal": {
+    "TOI_V": 7.977878,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 295.0,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.02,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.3,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.0199989,
+     0.01999789
+    ],
+    "dv_N_offset": [
+     -0.00019998,
+     0.00019999
+    ],
+    "dv_B_offset": [
+     -0.00019996,
+     0.00019999
+    ],
+    "RAAN_offset": [
+     -0.01999947,
+     0.01998859
+    ],
+    "AOP_offset": [
+     -0.29997167,
+     0.29996283
+    ],
+    "INC_offset": [
+     -0.00999604,
+     0.00999818
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 37931187.0,
+   "target_radius_km": 60268.0,
+   "target_soi_km": 54800000.0,
+   "target_distance_km": 1277135200.0000002,
+   "target_period_days": 10759.0,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 12439600.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 2650.265762098366,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 42
+  },
+  "uranus": {
+   "nominal": {
+    "TOI_V": 11.11988,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 282.24,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.02,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.3,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.0199989,
+     0.01999789
+    ],
+    "dv_N_offset": [
+     -0.00019998,
+     0.00019999
+    ],
+    "dv_B_offset": [
+     -0.00019996,
+     0.00019999
+    ],
+    "RAAN_offset": [
+     -0.01999947,
+     0.01998859
+    ],
+    "AOP_offset": [
+     -0.29997167,
+     0.29996283
+    ],
+    "INC_offset": [
+     -0.00999604,
+     0.00999818
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 5793966.0,
+   "target_radius_km": 25559.0,
+   "target_soi_km": 51800000.0,
+   "target_distance_km": 2721224000.0,
+   "target_period_days": 30687.0,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 11758600.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 7029.402871097216,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 112
+  },
+  "neptune": {
+   "nominal": {
+    "TOI_V": 4.59998984,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 0.0,
+    "AOP": 282.23985,
+    "INC": 0.0,
+    "SMA": 6571.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.02,
+    "dv_N": 0.0002,
+    "dv_B": 0.0002,
+    "RAAN": 0.02,
+    "AOP": 0.3,
+    "INC": 0.01
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.0199989,
+     0.01999789
+    ],
+    "dv_N_offset": [
+     -0.00019998,
+     0.00019999
+    ],
+    "dv_B_offset": [
+     -0.00019996,
+     0.00019999
+    ],
+    "RAAN_offset": [
+     -0.01999947,
+     0.01998859
+    ],
+    "AOP_offset": [
+     -0.29997167,
+     0.29996283
+    ],
+    "INC_offset": [
+     -0.00999604,
+     0.00999818
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.35,
+   "target_mu": 6836529.0,
+   "target_radius_km": 24764.0,
+   "target_soi_km": 86800000.0,
+   "target_distance_km": 4348872000.0,
+   "target_period_days": 60190.0,
+   "target_inclination_deg": 0.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 19703600.0,
+   "capture_radius_km": 500.0,
+   "propagation_days": 13419.175597036488,
+   "recording_interval_s": 54000.0,
+   "downsample_factor": 215
+  },
+  "moon": {
+   "nominal": {
+    "TOI_V": 3.24,
+    "TOI_N": 0.0,
+    "TOI_B": 0.0,
+    "RAAN": 221.33,
+    "AOP": 358.309113604,
+    "INC": 28.7,
+    "SMA": 6563.0,
+    "ECC": 0.001
+   },
+   "dispersion_uniform_half_width": {
+    "dv_V": 0.006,
+    "dv_N": 0.003,
+    "dv_B": 0.003,
+    "RAAN": 0.6,
+    "AOP": 0.6,
+    "INC": 0.1
+   },
+   "observed_offset_range": {
+    "dv_V_offset": [
+     -0.00599808,
+     0.00599811
+    ],
+    "dv_N_offset": [
+     -0.00299998,
+     0.00299771
+    ],
+    "dv_B_offset": [
+     -0.00299717,
+     0.00299993
+    ],
+    "RAAN_offset": [
+     -0.59998225,
+     0.59997712
+    ],
+    "AOP_offset": [
+     -0.59977258,
+     0.59997249
+    ],
+    "INC_offset": [
+     -0.09994106,
+     0.09996316
+    ]
+   },
+   "n_missions": 10000,
+   "success_biased_share": 0.0001,
+   "target_mu": 4902.8,
+   "target_radius_km": 1737.4,
+   "target_soi_km": 66183.0,
+   "target_distance_km": 384400.0,
+   "target_period_days": 27.32,
+   "target_inclination_deg": 18.0,
+   "success_periapsis_altitude_km": [
+    100.0,
+    500.0
+   ],
+   "miss_distance_km": 15023.541000000001,
+   "capture_radius_km": 500.0,
+   "propagation_days": 6.0,
+   "recording_interval_s": 60.0,
+   "downsample_factor": 85
+  }
+ },
+ "note_same_seed": {
+  "corr_dv_V_saturn_uranus": 0.9999999972174985,
+  "explanation": "every target was generated with the same generator seed (42), so the uniform draws are the same numbers scaled by each target's bounds"
+ },
+ "earth": {
+  "mu": 398600.4418,
+  "radius_km": 6371.0
+ },
+ "sun_mu": 132712440018.0,
+ "integrator": {
+  "method": "classical RK4, fixed step within each sub-step",
+  "step_s": {
+   "moon": 10.0,
+   "near_body": 30.0,
+   "approach": 300.0,
+   "cruise": 900.0
+  },
+  "near_body_rule": "within 1e5 km of Earth or 2.5e5 km of the target",
+  "approach_rule": "within 5 target sphere-of-influence radii"
+ }
+}
