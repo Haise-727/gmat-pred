@@ -13,7 +13,9 @@ the internal review (comments in `suggestions-nov5.docx`, not kept in the repo).
   The PDF next to it is the same file converted with LibreOffice.
 - `omml.py`: turns the LaTeX equations into Word (OMML) equations.
 - `pipeline_figure.py`, `data_figure.py`, `modes_figure.py`: draw Figures 1, 2 and 3.
-- `fig2.png` to `fig6.png`: the result figures of the main paper, redrawn at 600 dpi
+- `fig2.png` to `fig6.png`: the result figures of the main paper. `result_figures.py` draws
+  fig2, fig4 and fig5 from the result files (fig3: `signal_figure.py`, fig6: `eaai/new_results.py`);
+  they were first redrawn at 600 dpi
   with American spelling from the same result files (same content as `eaai/fig2.png`
   to `eaai/fig6.png`, where `fig5.png` is the seeds figure).
 - `references.bib`: the bibliography. The literature review covers learned models for
