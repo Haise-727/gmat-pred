@@ -123,24 +123,34 @@ def mechanism(device) -> dict:
     return out
 
 
-def sweep(device, seeds=(42, 0, 1), alphas=(0.0, 0.25, 0.5, 0.75, 1.0)) -> list:
+def sweep(device, seeds=(42, 0, 1), alphas=(0.0, 0.25, 0.5, 0.75, 1.0), targets=None,
+          out="graded_sweep.json", tag="sweep") -> list:
+    """targets: list of planets, or a dict planet -> its own alphas (used by the fine sweep)."""
+    targets = targets or {t: alphas for t in TARGETS}
+    if not isinstance(targets, dict):
+        targets = {t: alphas for t in targets}
     rows = []
     for seed in seeds:
-        for planet in TARGETS:
+        for planet, planet_alphas in targets.items():
             X, y, lengths = load(planet)
             tr, _, _ = train_val_test(len(y), seed)
             mk, qk = fit_norm_stats(X[tr], lengths[tr], "global")
             mG, qG = grouped_stats(planet, group_of(planet), DATA, seed, X.shape[1])
-            for a in alphas:
+            for a in planet_alphas:
                 mu = (1 - a) * mk + a * mG
                 sd = qk ** (1 - a) * qG ** a
-                r = run_one(planet, seed, mu, sd, "transformer", f"sweep_{planet}_s{seed}_a{a}", device)
+                r = run_one(planet, seed, mu, sd, "transformer", f"{tag}_{planet}_s{seed}_a{a}", device)
                 r["alpha"] = a
                 rows.append(r)
-                print(f"sweep {planet:8} seed {seed:2} a={a:.2f}  signal {r['signal']:.4f}  val AUC {r['val_auc']:.4f}  "
+                print(f"{tag} {planet:8} seed {seed:2} a={a:.2f}  signal {r['signal']:.4f}  val AUC {r['val_auc']:.4f}  "
                       f"S_test {r['S_test']:.2e}  ({r['seconds']}s)", flush=True)
-                (REPORTS / "graded_sweep.json").write_text(json.dumps(dict(alphas=list(alphas), runs=rows), indent=1))
+                (REPORTS / out).write_text(json.dumps(dict(alphas={t: list(v) for t, v in targets.items()},
+                                                          runs=rows), indent=1))
     return rows
+
+
+FINE = {"venus": (0.8, 0.85, 0.9, 0.95),
+        "mercury": (0.05, 0.1, 0.15, 0.2, 0.3, 0.35, 0.4, 0.45)}
 
 
 def lstm(device, seeds=(42, 0, 1, 2, 3)) -> list:
@@ -165,7 +175,7 @@ def lstm(device, seeds=(42, 0, 1, 2, 3)) -> list:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--parts", default="mechanism,sweep,lstm")
+    ap.add_argument("--parts", default="mechanism,sweep,lstm")    # also: fine
     args = ap.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     for part in args.parts.split(","):
@@ -175,6 +185,10 @@ def main() -> int:
             sweep(device)
         elif part == "lstm":
             lstm(device)
+        elif part == "fine":
+            # Finer steps around the two collapses of the graded sweep, to locate where they start:
+            # Venus between a = 0.75 (works) and 1 (collapses), Mercury between 0 and 0.5.
+            sweep(device, targets=FINE, out="fine_sweep.json", tag="fine")
     return 0
 
 
