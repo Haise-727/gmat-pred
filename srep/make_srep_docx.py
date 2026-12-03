@@ -158,7 +158,7 @@ def gen_gmat():
         f"1. Reproducibility & re-run from stored offsets vs released labels & {t0['n']} & {t0['label_and_type_match']}/{t0['n']} labels and failure types identical \\\\",
         f"2. Integrator and frames & our RK4 vs GMAT PrinceDormand78, Earth gravity only, 2 days & {t1['n']} & largest position difference {t1['max_pos_err_km']:.2f} km \\\\",
         f"3. Step length & stored steps vs steps 10 times smaller, full flights & {t2['n']} & {t2['label_and_type_match']}/{t2['n']} labels identical, largest relative position change {t2['max_rel_pos_err']:.0e} \\\\",
-        f"4. Model simplification & our two-body model vs GMAT with Sun, Moon and target on real ephemerides & {t3['n']} & "
+        f"4. Model simplification & our Earth and target model vs GMAT with Sun, Moon and target on real ephemerides & {t3['n']} & "
         f"median gap {np.median(e1):.0f} km (1 day), {np.median(e5):,.0f} km (5 days), {np.median(e30):.1e} km or {100*np.median(r30):.0f}\\% (30 days) \\\\",
     ]
     return ("\\begin{table}\n\\caption{Checks of the mission simulator against GMAT R2026a and against itself.}\n\\label{tab:gmat}\n"

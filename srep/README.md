@@ -22,3 +22,12 @@ the internal review (comments in `suggestions-nov5.docx`, not kept in the repo).
   on Crossref or arXiv.
 - New results used here: `reports/significance.json` (`src/ml/significance.py`) and
   `reports/diagnostic_protocol.json` (`src/ml/diagnostic_protocol.py`).
+- December 2026 additions (guide's corrections):
+  - `mechanism_figure.py` and `sweep_figure.py` draw `fig_mechanism.png` and `fig_sweep.png`
+    from `reports/mechanism_analysis.json` and `reports/graded_sweep.json`.
+  - The new results come from `src/ml/extra_experiments.py` (graded sweep, LSTM, mechanism),
+    `src/ml/mechanism_analysis.py`, `src/ml/constant_optimum.py` and `src/ml/sweep_offsets.py`.
+  - The simulator section reads `reports/generation_parameters.json`
+    (`src/data_collection/generation_parameters.py`) and `reports/gmat_crosscheck.json`
+    (`experiments/gmat_crosscheck/crosscheck.py`).
+  - `CHANGES_2026-12-03.md` lists every changed paragraph before and after.
