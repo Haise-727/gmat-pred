@@ -26,7 +26,7 @@ SYMBOLS = {
     "{": "{", "}": "}", "%": "%", "#": "#", "&": "&", "_": "_", "cup": "∪", "cap": "∩",
     "subset": "⊂", "forall": "∀", "exists": "∃", "neg": "¬", "land": "∧", "lor": "∨",
     "prime": "′", "star": "⋆", "propto": "∝", "equiv": "≡", "sim": "∼", "Leftarrow": "⇐",
-    "Rightarrow": "⇒", "emptyset": "∅", "ell": "\u2113", "lceil": "\u2308", "rceil": "\u2309",
+    "Rightarrow": "⇒", "emptyset": "∅", "ell": "\u2113", "square": "\u25a1", "Box": "\u25a1", "lVert": "\u2016", "rVert": "\u2016", "odot": "\u2299", "partial": "\u2202", "nabla": "\u2207", "lceil": "\u2308", "rceil": "\u2309",
 }
 GREEK = {
     "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε",
@@ -38,7 +38,7 @@ GREEK = {
 }
 FUNCS = {"log", "ln", "exp", "max", "min", "arg", "sup", "inf", "det", "Pr", "sin", "cos", "tanh", "median", "softmax"}
 NARY = {"sum": "∑", "prod": "∏", "int": "∫"}
-ACCENT = {"hat": "̂", "tilde": "̃", "dot": "̇", "vec": "⃗"}
+ACCENT = {"ddot": "\u0308", "hat": "̂", "tilde": "̃", "dot": "̇", "vec": "⃗"}
 SPACES = {",": " ", ";": " ", ":": " ", "quad": " ", "qquad": "  ", " ": " ", "!": ""}
 
 TOKEN = re.compile(r"\\[A-Za-z]+|\\.|[{}^_]|\s+|.")

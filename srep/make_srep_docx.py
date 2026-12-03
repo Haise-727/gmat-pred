@@ -131,7 +131,104 @@ def gen_ablation():
             "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
 
 
-GEN = {"dataset": gen_dataset, "hyper": gen_hyper, "signif": gen_signif, "ablation": gen_ablation}
+def gen_dispersion():
+    """Generation settings of every target, from reports/generation_parameters.json."""
+    gp = json.loads((REPORTS / "generation_parameters.json").read_text())["targets"]
+    rows = []
+    for t in ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"]:
+        d = gp[t]; hw = d["dispersion_uniform_half_width"]
+        rows.append(f"{t.capitalize()} & {d['nominal']['TOI_V']:.4f} & {d['nominal']['AOP']:.3f} & {hw['dv_V']*1000:.1f} & "
+                    f"{hw['dv_N']*1000:.2f} & {hw['RAAN']:.3f} & {hw['AOP']:.3f} & {hw['INC']:.3f} & "
+                    f"{d['propagation_days']:,.0f} & {d['downsample_factor']} \\\\")
+    return ("\\begin{table}\n\\caption{Generation settings of each target: nominal burn and AOP, and half-widths of the uniform offsets.}\n"
+            "\\label{tab:dispersion}\n\\begin{tabular}{lccccccccc}\n\\toprule\n"
+            "Target & $\\Delta v_V$ nominal (km/s) & AOP nominal (deg) & $b_{\\Delta v_V}$ (m/s) & $b_{\\Delta v_N}$, $b_{\\Delta v_B}$ (m/s) & "
+            "$b_{\\mathrm{RAAN}}$ (deg) & $b_{\\mathrm{AOP}}$ (deg) & $b_{\\mathrm{INC}}$ (deg) & Duration (days) & $s_k$ \\\\\n\\midrule\n"
+            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+def gen_gmat():
+    """The four simulator checks of reports/gmat_crosscheck.json."""
+    g = json.loads((REPORTS / "gmat_crosscheck.json").read_text())
+    t0, t1, t2, t3 = (g["test0_reproducibility"], g["test1_integrator_vs_gmat"], g["test2_step_convergence"],
+                      g["test3_model_gap_vs_gmat"])
+    e1 = [r["err_km"]["1"] for r in t3["runs"]]; e5 = [r["err_km"]["5"] for r in t3["runs"]]
+    e30 = [r["err_km"]["30"] for r in t3["runs"]]; r30 = [r["rel_err"]["30"] for r in t3["runs"]]
+    rows = [
+        f"1. Reproducibility & re-run from stored offsets vs released labels & {t0['n']} & {t0['label_and_type_match']}/{t0['n']} labels and failure types identical \\\\",
+        f"2. Integrator and frames & our RK4 vs GMAT PrinceDormand78, Earth gravity only, 2 days & {t1['n']} & largest position difference {t1['max_pos_err_km']:.2f} km \\\\",
+        f"3. Step length & stored steps vs steps 10 times smaller, full flights & {t2['n']} & {t2['label_and_type_match']}/{t2['n']} labels identical, largest relative position change {t2['max_rel_pos_err']:.0e} \\\\",
+        f"4. Model simplification & our two-body model vs GMAT with Sun, Moon and target on real ephemerides & {t3['n']} & "
+        f"median gap {np.median(e1):.0f} km (1 day), {np.median(e5):,.0f} km (5 days), {np.median(e30):.1e} km or {100*np.median(r30):.0f}\\% (30 days) \\\\",
+    ]
+    return ("\\begin{table}\n\\caption{Checks of the mission simulator against GMAT R2026a and against itself.}\n\\label{tab:gmat}\n"
+            "\\begin{tabular}{llcl}\n\\toprule\nTest & Comparison & Missions & Result \\\\\n\\midrule\n" + "\n".join(rows) +
+            "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+TAU_S = 2.7e-3          # spread threshold set on validation (reports/diagnostic_eval.json)
+
+
+def gen_sweep():
+    runs = json.loads((REPORTS / "graded_sweep.json").read_text())["runs"]
+    rows = []
+    for t in ["venus", "mars", "mercury", "jupiter"]:
+        for a in [0.0, 0.25, 0.5, 0.75, 1.0]:
+            r = [x for x in runs if x["planet"] == t and x["alpha"] == a]
+            if not r:
+                continue
+            sig = np.mean([x["signal"] for x in r]); va = [x["val_auc"] for x in r]
+            flagged = sum(x["S_test"] < TAU_S for x in r); low = sum(x["val_auc"] <= 0.85 for x in r)
+            rows.append(f"{t.capitalize() if a == 0 else ''} & {a:.2f} & {sig:.4f} & {min(va):.4f} to {max(va):.4f} & {low}/{len(r)} & {flagged}/{len(r)} \\\\")
+    return ("\\begin{table}\n\\caption{Graded compression between global ($a = 0$) and grouped ($a = 1$) statistics, over seeds 42, 0 and 1. AUC $\\le$ 0.85 and Flagged count the runs below the AUC cutoff and below the spread threshold $\\tau_S$.}\n"
+            "\\label{tab:sweep}\n\\begin{tabular}{lccccc}\n\\toprule\n"
+            "Target & $a$ & Signal ratio (mean) & Validation AUC (range) & AUC $\\le$ 0.85 & Flagged \\\\\n\\midrule\n"
+            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+def gen_lstm():
+    runs = json.loads((REPORTS / "lstm_grouped.json").read_text())["runs"]
+    rows = []
+    for t in ["venus", "mars", "mercury", "jupiter"]:
+        for mode in ["per-timestep", "grouped"]:
+            r = [x for x in runs if x["planet"] == t and x["norm_mode"] == mode]
+            if not r:
+                continue
+            va = np.array([x["val_auc"] for x in r]); te = np.array([x["test_auc"] for x in r])
+            S = np.array([x["S_test"] for x in r])
+            Sm = f"{S.min():.1e}" if S.min() < 0.01 else f"{S.min():.2f}"
+            rows.append(f"{t.capitalize() if mode == 'per-timestep' else ''} & {mode.replace('-', ' ')} & {va.mean():.4f} ± {va.std():.4f} & "
+                        f"{te.mean():.4f} ± {te.std():.4f} & {va.min():.3f} to {va.max():.3f} & {int((va <= 0.85).sum())}/{len(r)} & {Sm} & {int((S < TAU_S).sum())}/{len(r)} \\\\")
+    return ("\\begin{table}\n\\caption{The LSTM in place of the Transformer, over five seeds (mean and standard deviation). Columns as in Table~\\ref{tab:sweep}.}\n"
+            "\\label{tab:lstm}\n\\begin{tabular}{llcccccc}\n\\toprule\n"
+            "Target & Scaling & Validation AUC & Test AUC & Validation AUC (range) & AUC $\\le$ 0.85 & Smallest $S$ & Flagged \\\\\n\\midrule\n"
+            + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+def gen_mechanism():
+    m = json.loads((REPORTS / "mechanism_analysis.json").read_text())
+    c = json.loads((REPORTS / "constant_optimum.json").read_text())["runs"]
+    c42 = [x for x in c if x["seed"] == 42][0]
+    h, g = m["per-timestep"], m["grouped"]
+    def f(v):
+        return f"{v:.2e}" if abs(v) < 0.01 else f"{v:.3g}"
+    rows = [
+        ("Spread of the scaled input over missions", h["scaled_input_sd"], g["scaled_input_sd"]),
+        ("Embedded token: deviation / shared part (Equation~\\ref{eq:embed})", h["token_deviation_to_shared"], g["token_deviation_to_shared"]),
+        ("After the first layer normalization: deviation / shared part", h["after_layernorm_deviation_to_shared"], g["after_layernorm_deviation_to_shared"]),
+        ("CLS output: deviation / shared part", h["cls_deviation_to_shared"], g["cls_deviation_to_shared"]),
+        ("Standard deviation of the outcome logit", h["logit_sd"], g["logit_sd"]),
+        ("Largest singular value of the embedding weights", h["embedding_weight_spectral"], g["embedding_weight_spectral"]),
+        ("Mean P(fail) on test missions", h["p_fail_mean"], g["p_fail_mean"]),
+    ]
+    body = "\n".join(f"{a} & {f(b)} & {f(c_)} \\\\" for a, b, c_ in rows)
+    body += f"\nLoss-optimal constant P(fail) (Equation~\\ref{{eq:constopt}}) & & {c42['predicted_constant_p_fail']:.3f} \\\\"
+    return ("\\begin{table}\n\\caption{Inside the healthy and the collapsed Venus model (seed 42, test missions at 40\\% of the flight).}\n"
+            "\\label{tab:mechanism}\n\\begin{tabular}{lcc}\n\\toprule\nQuantity & Per timestep (healthy) & Grouped (collapsed) \\\\\n\\midrule\n"
+            + body + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+GEN = {"sweep": gen_sweep, "lstm": gen_lstm, "mechanism": gen_mechanism, "dispersion": gen_dispersion, "gmat": gen_gmat, "dataset": gen_dataset, "hyper": gen_hyper, "signif": gen_signif, "ablation": gen_ablation}
 src = "\n".join(l for l in src.split("\n") if not l.startswith("%%") or re.match(r"%%(TABLE|FIGURE|GENTABLE) ", l))
 def pulled(kind, spec):
     """The eaai table or figure, with its caption replaced when the spec gives one after a |."""
@@ -252,8 +349,10 @@ def inline(s, base=None, table=False):
                lambda m: f"{m.group(1)} {ref_num(m.group(2))}", s)
     s = re.sub(r"~\\ref\{(eq:[^}]*)\}", lambda m: f" ({ref_num(m.group(1))})", s)
     s = re.sub(r"~\\ref\{([^}]*)\}", lambda m: f" {ref_num(m.group(1))}", s)
+    s = re.sub(r"\\ref\{([^}]*)\}", lambda m: f"{ref_num(m.group(1))}", s)      # bare refs in lists, "Tables 1, \\ref{b} and 2"
     s = re.sub(r"\s*\\cite\{([^}]*)\}", lambda m: " [" + cite_str(m.group(1)) + "]", s)
     s = re.sub(r"\\texttt\{([^}]*)\}", lambda m: m.group(1).replace("\\_", "_"), s)
+    s = re.sub(r"\\emph\{([^}]*)\}", r"\\textit{\1}", s)
     s = re.sub(r"10\\textsuperscript\{(-?\d+)\}", r"$10^{\1}$", s)
     s = sci_to_text(s) if table else sci_to_math(s)
     s = re.sub(r"(?<![\w$])P\(fail\)", r"$P(\\mathrm{fail})$", s)
@@ -471,7 +570,7 @@ def add_table(block):
     gap.add_run(" ").font.size = Pt(4)
 
 
-WIDTH = {"fig_data.png": 6.2, "fig_pipeline.png": 6.2, "fig1.png": 6.0, "fig_modes.png": 6.0, "fig2.png": 6.2, "fig3.png": 4.3, "fig4.png": 4.3, "fig5.png": 4.3, "fig6.png": 6.0}
+WIDTH = {"fig_mechanism.png": 6.2, "fig_sweep.png": 6.2, "fig_data.png": 6.2, "fig_pipeline.png": 6.2, "fig1.png": 6.0, "fig_modes.png": 6.0, "fig2.png": 6.2, "fig3.png": 4.3, "fig4.png": 4.3, "fig5.png": 4.3, "fig6.png": 6.0}
 
 
 def add_figure(block):
@@ -583,6 +682,8 @@ def ref_runs(k):
     runs.append((f" ({f.get('year', '')}).", {}))
     if f.get("doi"):
         runs.append((" https://doi.org/" + f["doi"], {}))
+    elif f.get("url"):
+        runs.append((" " + f["url"], {}))
     return runs
 
 
