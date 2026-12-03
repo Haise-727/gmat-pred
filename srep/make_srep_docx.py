@@ -229,6 +229,100 @@ def gen_mechanism():
 
 
 GEN = {"sweep": gen_sweep, "lstm": gen_lstm, "mechanism": gen_mechanism, "dispersion": gen_dispersion, "gmat": gen_gmat, "dataset": gen_dataset, "hyper": gen_hyper, "signif": gen_signif, "ablation": gen_ablation}
+# ── tables that used to be copied by hand from eaai/manuscript.tex, now read from the result files ──
+def _table(label, caption, cols, header, rows):
+    return (f"\\begin{{table}}\n\\caption{{{caption}}}\n\\label{{{label}}}\n\\begin{{tabular}}{{{cols}}}\n\\toprule\n"
+            + header + " \\\\\n\\midrule\n" + "\n".join(r + " \\\\" for r in rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+ABL_SEEDS = {42: REPORTS / "normalisation_ablation.json",
+             **{s: REPORTS / "multiseed_paper" / f"normalisation_ablation_seed{s}.json" for s in (0, 1, 2, 3)}}
+XGB_SEEDS = {42: REPORTS / "baseline_invariance.json",
+             **{s: REPORTS / "multiseed_paper" / f"baseline_invariance_seed{s}.json" for s in (0, 1, 2, 3)}}
+FOUR = ["venus", "mars", "mercury", "jupiter"]
+
+
+def gen_multiseed():
+    runs = [dict(r, seed=s) for s, f in ABL_SEEDS.items() for r in json.loads(f.read_text())["runs"]]
+    levels = json.loads((REPORTS / "diagnostic_eval.json").read_text())["runs"]
+    rows = []
+    for t in FOUR:
+        pt = np.array([r["val_auc"] for r in runs if r["planet"] == t and r["norm_mode"] == "per-timestep"])
+        gr = np.array([r["val_auc"] for r in runs if r["planet"] == t and r["norm_mode"] == "grouped"])
+        col = sum(r["level"] == "collapsed" for r in levels if r["planet"] == t and r["norm_mode"] == "grouped")
+        # population standard deviation over the five seeds (decided with the authors)
+        rows.append(f"{t.capitalize()} & {pt.mean():.4f} ± {pt.std():.4f} & {gr.mean():.4f} ± {gr.std():.4f} & {col}/{len(gr)}")
+    return _table("tab:multiseed", "Validation AUC over five seeds (mean and standard deviation) and the number of collapsed seeds.",
+                  "lccc", "Target & Per timestep AUC & Grouped AUC & Collapsed", rows)
+
+
+def gen_xgb():
+    runs = json.loads((REPORTS / "baseline_invariance.json").read_text())["runs"]
+    rows = []
+    for t in FOUR:
+        a = {r["norm_mode"]: r["tree_auc"] for r in runs if r["planet"] == t}
+        v = [a["per-timestep"], a["global"], a["grouped"]]
+        rows.append(f"{t.capitalize()} & {v[0]:.4f} & {v[1]:.4f} & {v[2]:.4f} & {max(v) - min(v):.4f}")
+    return _table("tab:xgb", "XGBoost AUC on the same inputs for each scaling setting (seed 42).",
+                  "lcccc", "Target & Per timestep & Global & Grouped & Spread", rows)
+
+
+def gen_states():
+    lv = json.loads((REPORTS / "diagnostic_eval.json").read_text())["levels"]
+    def f(v):
+        return f"{v:.2e}" if v < 0.01 else f"{v:.3f}"
+    rows = [f"{k.capitalize()} & {lv[k]['n']} & {f(lv[k]['S_min'])} to {f(lv[k]['S_max'])} & {lv[k]['test_auc_median']:.4f}"
+            for k in ("healthy", "mild", "severe", "collapsed")]
+    return _table("tab:states", "The 60 runs grouped by state, with the spread score S and the median AUC on the test missions.",
+                  "lccc", "State & Runs & $S$ (smallest to largest) & Median AUC", rows)
+
+
+def gen_cutoffs():
+    p = json.loads((REPORTS / "diagnostic_protocol.json").read_text())
+    alt = p["alternative_summaries_roc_auc"]
+    rows = []
+    for c in p["cutoff_sweep"]:
+        k = c["cutoff"]
+        if k in (0.65, 0.75):
+            continue
+        sep = c["val_separable"]
+        thr = f"{c['threshold']:.1e}" if sep else "none"
+        miss, fa = (str(c["test_missed"]), str(c["test_false_alarms"])) if sep else ("n/a", "n/a")
+        rows.append(f"{k:.2f} & {c['n_collapsed_val']}/{c['n_collapsed_test']} & {thr} & {miss} & {fa} & "
+                    + " & ".join(f"{alt[s][str(k)]:.3f}" for s in ("S", "iqr", "range", "neg_entropy")))
+    return _table("tab:cutoffs", "Effect of the AUC cutoff that defines a collapsed run.", "ccccccccc",
+                  "Cutoff & Collapsed (val/test) & Threshold & Missed & False alarms & $S$ & IQR & Range & Entropy", rows)
+
+
+def gen_cmapss():
+    runs = json.loads((REPORTS / "second_dataset.json").read_text())["runs"]
+    rows = []
+    for sub in ("FD001", "FD002", "FD004"):
+        for mode in ("pooled", "per-group"):
+            r = [x for x in runs if x["subset"] == sub and x["mode"] == mode]
+            if not r:
+                continue
+            te = np.array([x["test_auc"] for x in r])
+            rows.append(f"{sub} & {mode} & {np.mean([x['signal_ratio'] for x in r]):.3f} & {te.mean():.4f} ± {te.std():.4f} & "
+                        f"{np.mean([x['tree_test_auc'] for x in r]):.4f} & {np.mean([2 * x['pred_std_within_group'] for x in r]):.3f}")
+    return _table("tab:cmapss", "Results on the turbofan data over five seeds. signal: signal ratio; AUC on test engines "
+                  "(mean and standard deviation); S: spread score.", "llcccc",
+                  "Subset & Scaling & signal & Transformer AUC & Tree AUC & $S$", rows)
+
+
+def gen_economics():
+    w = json.loads((REPORTS / "prune_economics.json").read_text())["weighted"]
+    rows = [f"T0: six launch parameters, before propagating & {w['compute_saved_t0']:.1%} & {w['false_prune_rate_t0']:.2%} & {w['fail_recall_t0']:.2%}",
+            f"T40: telemetry Transformer at 40\\% & {w['compute_saved_t40']:.1%} & {w['false_prune_rate_t40']:.2%} & {w['fail_recall_t40']:.2%}",
+            f"Cascade: T0 where confident, else T40 & {w['cascade_saved']:.1%} & {w['cascade_false_prune']:.2%} & {w['cascade_recall']:.2%}"]
+    rows = [r.replace("%", "\\%").replace("\\\\%", "\\%") for r in rows]
+    return _table("tab:economics", "Compute saved by each screen on the test split, with thresholds set on validation.",
+                  "lccc", "Screen & Compute saved & Good missions lost & Failure recall", rows)
+
+
+GEN.update(multiseed=gen_multiseed, xgb=gen_xgb, states=gen_states, cutoffs=gen_cutoffs, cmapss=gen_cmapss, economics=gen_economics)
+
+
 src = "\n".join(l for l in src.split("\n") if not l.startswith("%%") or re.match(r"%%(TABLE|FIGURE|GENTABLE) ", l))
 def pulled(kind, spec):
     """The eaai table or figure, with its caption replaced when the spec gives one after a |."""

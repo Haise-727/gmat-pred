@@ -628,7 +628,7 @@ This ablation isolates normalization and no other part of the model: only the st
 
 The usual way to check whether a deep model's poor result comes from the data is to fit a tree ensemble to the same input. Under the grouped setting the XGBoost baseline reports an AUC of 1.0000 on Venus, the target where the network has collapsed to a constant at a validation AUC of 0.6037, or 0.5988 on the test missions (Table~\ref{tab:xgb} and Figure~\ref{fig:tree}). Its AUC changes by at most 0.0002 across the three settings on all targets, so this scaling choice is not visible to this baseline. The baseline therefore shows that the transformed arrays still contain an ordering that separates the classes. It does not show that the deep model can use the remaining small variation.
 
-%%TABLE eaai:tab:xgb|XGBoost AUC on the same inputs for each scaling setting.%%
+%%GENTABLE xgb%%
 
 %%FIGURE eaai:fig:tree|Transformer and XGBoost AUC under grouped scaling on the same inputs.%%
 
@@ -641,7 +641,7 @@ The exact claim matters here. The information is present, and this tree can use 
 
 A single run could be unlucky, so the whole ablation was repeated with five seeds. Each seed redraws both the train, validation and test partition and the initialization of the network. The compression does not depend on the seed. The signal ratio for Venus under grouped scaling lies between 0.00222 and 0.00232 across all five runs, a spread of about 4.5\% against a compression of 335 times. The healthy setting is stable as well: the per timestep AUC of two different seeds differs by at most 0.0010, and Mars, Mercury and Jupiter do not collapse on any seed (Table~\ref{tab:multiseed} and Figure~\ref{fig:seeds}).
 
-%%TABLE eaai:tab:multiseed|Validation AUC over five seeds (mean and standard deviation) and the number of collapsed seeds.%%
+%%GENTABLE multiseed%%
 
 %%FIGURE eaai:fig:seeds|Validation AUC of every run, one point per seed.%%
 
@@ -710,7 +710,7 @@ Figure~\ref{fig:mechanism} shows the same story in two panels. Panel (a) follows
 
 This subsection tests whether the OrbitGuard spread check finds the collapsed runs and leaves the others alone. The four collapsed runs are exactly the four that fall below the earlier, stricter rule of a standard deviation of the predictions under 10\textsuperscript{-3}. At the AUC cutoff of 0.85, the spread threshold chosen on validation with Equation~\ref{eq:tau} is 2.7e-03, in the middle of the gap between the largest $S$ of a collapsed run (1.0e-04) and the smallest $S$ of a working run (0.071). Applied unchanged to the test predictions with the rule of Equation~\ref{eq:flag}, it flags 4 runs out of 60, which are the 4 with a test AUC of 0.85 or lower, and no working run (Table~\ref{tab:states} and Figure~\ref{fig:check}). The score $D$ of Equation~\ref{eq:D}, with its threshold chosen the same way, flags the same 4, so the reference model did not add anything here.
 
-%%TABLE eaai:tab:states|The 60 runs grouped by state, with the spread score S and the median AUC on the test missions.%%
+%%GENTABLE states%%
 
 %%FIGURE eaai:fig:check|Spread score S of every run on the test missions, with the threshold set on validation.%%
 
@@ -720,7 +720,7 @@ The score is meant for collapse, not for every loss of accuracy. The Mercury run
 
 Table~\ref{tab:cutoffs} shows how the result depends on the AUC cutoff. A single threshold can be set on the validation runs only at cutoffs of 0.85 and 0.90. Below 0.85 the Venus run on seed 2, with a validation AUC of 0.81, is labeled as working, but its spread (7.9e-05) lies inside the range of the collapsed runs, so no threshold separates the two labeled groups. At 0.95 fourteen runs count as collapsed, including Mercury runs that keep their spread, and the groups overlap again. The ranking is more stable than the threshold: the ROC AUC of $S$ on the test predictions is 1.000 for every cutoff from 0.60 to 0.85 and 0.993 at 0.90. The score separates runs with a near-constant output from the others. Whether a run with a constant output but a usable ranking, such as Venus on seed 2, is called collapsed depends on the cutoff.
 
-%%TABLE eaai:tab:cutoffs|Effect of the AUC cutoff that defines a collapsed run.%%
+%%GENTABLE cutoffs%%
 
 In Table~\ref{tab:cutoffs}, the second column counts the collapsed runs on validation and on test, the threshold column gives the threshold set on validation (none when the labeled groups overlap), and the missed runs and false alarms are counted on test. The last four columns give the ROC AUC, on test, of four label-free summaries of the predictions. To test the threshold on seeds it was not chosen on, we set it on the validation predictions of four seeds and applied it to the test predictions of the fifth, for each seed in turn. At a cutoff of 0.85 this gives 4 collapsed runs, 0 missed and 0 false alarms over the 60 runs. At 0.90 there are 5 collapsed runs, 1 missed (a Mercury run that keeps its spread) and 0 false alarms. At the cutoffs from 0.65 to 0.80, no threshold could be set on three of the seeds, for the reason given above, and on the other two there was 1 missed run and 1 false alarm. These seeds redraw the split and the initialization, but they use the same four targets, so this is not a test on new targets.
 
@@ -737,7 +737,7 @@ The signal ratio of Equation~\ref{eq:signal} can be measured before any training
 
 The turbofan data test whether the check stays quiet on a different kind of data where pooling also shrinks the signal. On these data, pooling shrinks the signal about nine times, from 0.802 to 0.083 on FD002 and from 0.859 to 0.097 on FD004. The model does not break (Table~\ref{tab:cmapss}). On both subsets the pooled Transformer is slightly ahead of the per group one, the spread of its predictions is the same, and the tree performs well either way. The spread check, with the threshold it already had, flags none of the 30 runs.
 
-%%TABLE eaai:tab:cmapss|Results on the turbofan data over five seeds. signal: signal ratio; AUC on test engines (mean and standard deviation); S: spread score.%%
+%%GENTABLE cmapss%%
 
 This agrees with the ablation. Shrinking the signal is not enough to break a model: in the simulated data Mercury and Jupiter lose most of their signal under grouped scaling and keep working, and here the drift is still present after pooling and the model finds it. It also shows that the check does not raise an alarm on a second kind of data. It does not show that the threshold carries over to other domains.
 
@@ -746,7 +746,7 @@ This agrees with the ablation. Shrinking the signal is not enough to break a mod
 
 The final question is whether a sequence model is the right tool for this screen at all. A classifier that uses only the six injection offsets, an XGBoost model applied before any propagation (called T0), saves 64.5\% of the compute, against 38.3\% for the telemetry Transformer at 40\% of the flight (called T40), although it loses more good missions, 0.76\% against 0.21\% (Table~\ref{tab:economics}). The compute saved is computed with Equation~\ref{eq:saved}, and the good missions lost and the failure recall with Equation~\ref{eq:rates}. Accuracy also levels off between 10\% and 40\% of the flight. This is not a modeling fault. The simulator is deterministic, so the outcome is a fixed function of the injection offsets, and the trajectory is an integral of those offsets. It cannot carry information that the offsets do not have.
 
-%%TABLE eaai:tab:economics|Compute saved by each screen on the test split, with thresholds set on validation.%%
+%%GENTABLE economics%%
 
 This does not make the task trivial. Logistic regression on the same six offsets reaches only 0.4824 to 0.5410 AUC on the seven targets, which is chance, so the mapping from the offsets to the outcome is highly nonlinear and needs a learned model. It does not need a temporal one. A sequential screen is worth using only when the outcome is not fixed at injection: with stochastic effects during flight, unmodeled dynamics, sensor noise, or campaigns where the launch parameters are unknown. That is the setting that reinforcement learning trajectory work faces when it certifies policies through dispersed Monte Carlo campaigns \cite{zavoli2021}. For the T0 screen, a five-split analysis (seeds 0 to 4) gives compute saved of 64.50\% $\pm$ 0.61 percentage points, good missions lost of 1.24\% $\pm$ 0.24, and failure recall of 98.99\% $\pm$ 0.18 (mean and standard deviation across five splits). The T40 and cascade rows remain single seed estimates. Five correlated resplits of one synthetic corpus do not measure uncertainty across campaigns or domains.
 
