@@ -1,0 +1,166 @@
+{
+ "seed": 42,
+ "steps": 24,
+ "rows": [
+  {
+   "planet": "venus",
+   "alpha": 0.0,
+   "input_sd": 0.03274822235107422,
+   "largest_offset": 0.7892473340034485,
+   "offset_norm": 1.3303804397583008,
+   "sd_to_offset": 0.024615682661533356
+  },
+  {
+   "planet": "venus",
+   "alpha": 0.25,
+   "input_sd": 0.0149227948859334,
+   "largest_offset": 1.053547739982605,
+   "offset_norm": 1.9487237930297852,
+   "sd_to_offset": 0.007657727226614952
+  },
+  {
+   "planet": "venus",
+   "alpha": 0.5,
+   "input_sd": 0.0068384441547095776,
+   "largest_offset": 1.4072589874267578,
+   "offset_norm": 2.2096974849700928,
+   "sd_to_offset": 0.0030947423074394464
+  },
+  {
+   "planet": "venus",
+   "alpha": 0.75,
+   "input_sd": 0.003172856057062745,
+   "largest_offset": 1.881203532218933,
+   "offset_norm": 2.419473648071289,
+   "sd_to_offset": 0.001311382744461298
+  },
+  {
+   "planet": "venus",
+   "alpha": 1.0,
+   "input_sd": 0.0015124446945264935,
+   "largest_offset": 2.51772403717041,
+   "offset_norm": 3.071730375289917,
+   "sd_to_offset": 0.0004923754604533315
+  },
+  {
+   "planet": "mars",
+   "alpha": 0.0,
+   "input_sd": 0.0008068701718002558,
+   "largest_offset": 1.0384185314178467,
+   "offset_norm": 1.7888062000274658,
+   "sd_to_offset": 0.00045106629841029644
+  },
+  {
+   "planet": "mars",
+   "alpha": 0.25,
+   "input_sd": 0.001360614667646587,
+   "largest_offset": 1.2872071266174316,
+   "offset_norm": 1.9223531484603882,
+   "sd_to_offset": 0.0007077860063873231
+  },
+  {
+   "planet": "mars",
+   "alpha": 0.5,
+   "input_sd": 0.003376226406544447,
+   "largest_offset": 1.5926417112350464,
+   "offset_norm": 2.130783796310425,
+   "sd_to_offset": 0.0015844997251406312
+  },
+  {
+   "planet": "mars",
+   "alpha": 0.75,
+   "input_sd": 0.009546764194965363,
+   "largest_offset": 1.9684271812438965,
+   "offset_norm": 2.416837692260742,
+   "sd_to_offset": 0.003950105514377356
+  },
+  {
+   "planet": "mars",
+   "alpha": 1.0,
+   "input_sd": 0.02790142595767975,
+   "largest_offset": 2.442936658859253,
+   "offset_norm": 2.8119277954101562,
+   "sd_to_offset": 0.009922525845468044
+  },
+  {
+   "planet": "mercury",
+   "alpha": 0.0,
+   "input_sd": 0.11486788094043732,
+   "largest_offset": 107.87481689453125,
+   "offset_norm": 117.4931869506836,
+   "sd_to_offset": 0.000977655639871955
+  },
+  {
+   "planet": "mercury",
+   "alpha": 0.25,
+   "input_sd": 0.038842905312776566,
+   "largest_offset": 41.78799057006836,
+   "offset_norm": 58.02136993408203,
+   "sd_to_offset": 0.0006694585899822414
+  },
+  {
+   "planet": "mercury",
+   "alpha": 0.5,
+   "input_sd": 0.02783849649131298,
+   "largest_offset": 16.214460372924805,
+   "offset_norm": 20.78261375427246,
+   "sd_to_offset": 0.001339508919045329
+  },
+  {
+   "planet": "mercury",
+   "alpha": 0.75,
+   "input_sd": 0.02704278938472271,
+   "largest_offset": 6.2995123863220215,
+   "offset_norm": 7.363811016082764,
+   "sd_to_offset": 0.003672390477731824
+  },
+  {
+   "planet": "mercury",
+   "alpha": 1.0,
+   "input_sd": 0.02792009897530079,
+   "largest_offset": 2.4480702877044678,
+   "offset_norm": 3.3917031288146973,
+   "sd_to_offset": 0.008231882005929947
+  },
+  {
+   "planet": "jupiter",
+   "alpha": 0.0,
+   "input_sd": 0.053551655262708664,
+   "largest_offset": 2.0406863689422607,
+   "offset_norm": 2.5325160026550293,
+   "sd_to_offset": 0.021145634353160858
+  },
+  {
+   "planet": "jupiter",
+   "alpha": 0.25,
+   "input_sd": 0.03349719196557999,
+   "largest_offset": 2.39754319190979,
+   "offset_norm": 3.6097705364227295,
+   "sd_to_offset": 0.009279590100049973
+  },
+  {
+   "planet": "jupiter",
+   "alpha": 0.5,
+   "input_sd": 0.02374069206416607,
+   "largest_offset": 1.6166411638259888,
+   "offset_norm": 2.4708054065704346,
+   "sd_to_offset": 0.00960848294198513
+  },
+  {
+   "planet": "jupiter",
+   "alpha": 0.75,
+   "input_sd": 0.018139878287911415,
+   "largest_offset": 0.8317458033561707,
+   "offset_norm": 1.4667656421661377,
+   "sd_to_offset": 0.012367264367640018
+  },
+  {
+   "planet": "jupiter",
+   "alpha": 1.0,
+   "input_sd": 0.014424524269998074,
+   "largest_offset": 0.7342453002929688,
+   "offset_norm": 1.329030990600586,
+   "sd_to_offset": 0.010853414423763752
+  }
+ ]
+}
