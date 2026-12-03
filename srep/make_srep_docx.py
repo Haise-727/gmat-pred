@@ -169,21 +169,36 @@ def gen_gmat():
 TAU_S = 2.7e-3          # spread threshold set on validation (reports/diagnostic_eval.json)
 
 
-def gen_sweep():
-    runs = json.loads((REPORTS / "graded_sweep.json").read_text())["runs"]
+def _sweep_rows(runs, targets):
     rows = []
-    for t in ["venus", "mars", "mercury", "jupiter"]:
-        for a in [0.0, 0.25, 0.5, 0.75, 1.0]:
+    for t in targets:
+        steps = sorted({x["alpha"] for x in runs if x["planet"] == t})
+        for k, a in enumerate(steps):
             r = [x for x in runs if x["planet"] == t and x["alpha"] == a]
-            if not r:
-                continue
             sig = np.mean([x["signal"] for x in r]); va = [x["val_auc"] for x in r]
             flagged = sum(x["S_test"] < TAU_S for x in r); low = sum(x["val_auc"] <= 0.85 for x in r)
-            rows.append(f"{t.capitalize() if a == 0 else ''} & {a:.2f} & {sig:.4f} & {min(va):.4f} to {max(va):.4f} & {low}/{len(r)} & {flagged}/{len(r)} \\\\")
-    return ("\\begin{table}\n\\caption{Graded compression between global ($a = 0$) and grouped ($a = 1$) statistics, over seeds 42, 0 and 1. AUC $\\le$ 0.85 and Flagged count the runs below the AUC cutoff and below the spread threshold $\\tau_S$.}\n"
-            "\\label{tab:sweep}\n\\begin{tabular}{lccccc}\n\\toprule\n"
+            rows.append(f"{t.capitalize() if k == 0 else ''} & {a:.2f} & {sig:.4f} & {min(va):.4f} to {max(va):.4f} & {low}/{len(r)} & {flagged}/{len(r)} \\\\")
+    return rows
+
+
+def _sweep_table(label, caption, rows):
+    return ("\\begin{table}\n\\caption{" + caption + "}\n"
+            "\\label{" + label + "}\n\\begin{tabular}{lccccc}\n\\toprule\n"
             "Target & $a$ & Signal ratio (mean) & Validation AUC (range) & AUC $\\le$ 0.85 & Flagged \\\\\n\\midrule\n"
             + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n\\end{table}")
+
+
+def gen_sweep():
+    runs = json.loads((REPORTS / "graded_sweep.json").read_text())["runs"]
+    return _sweep_table("tab:sweep", "Graded compression between global ($a = 0$) and grouped ($a = 1$) statistics, over seeds 42, 0 and 1. "
+                        "AUC $\\le$ 0.85 and Flagged count the runs below the AUC cutoff and below the spread threshold $\\tau_S$.",
+                        _sweep_rows(runs, ["venus", "mars", "mercury", "jupiter"]))
+
+
+def gen_fine():
+    runs = json.loads((REPORTS / "fine_sweep.json").read_text())["runs"]
+    return _sweep_table("tab:fine", "Finer steps of compression for Venus and Mercury, over seeds 42, 0 and 1. Columns as in Table~\\ref{tab:sweep}.",
+                        _sweep_rows(runs, ["venus", "mercury"]))
 
 
 def gen_lstm():
@@ -320,7 +335,7 @@ def gen_economics():
                   "lccc", "Screen & Compute saved & Good missions lost & Failure recall", rows)
 
 
-GEN.update(multiseed=gen_multiseed, xgb=gen_xgb, states=gen_states, cutoffs=gen_cutoffs, cmapss=gen_cmapss, economics=gen_economics)
+GEN.update(fine=gen_fine, multiseed=gen_multiseed, xgb=gen_xgb, states=gen_states, cutoffs=gen_cutoffs, cmapss=gen_cmapss, economics=gen_economics)
 
 
 src = "\n".join(l for l in src.split("\n") if not l.startswith("%%") or re.match(r"%%(TABLE|FIGURE|GENTABLE) ", l))

@@ -26,17 +26,19 @@ TAU = 2.7e-3
 SEED_STYLE = {42: "-", 0: "--", 1: ":"}
 
 runs = json.loads((HERE.parent / "reports" / "graded_sweep.json").read_text())["runs"]
-alphas = sorted({r["alpha"] for r in runs})
+alphas = sorted({r["alpha"] for r in runs})          # the five labelled steps
+fine_file = HERE.parent / "reports" / "fine_sweep.json"   # finer steps for Venus and Mercury, if run
+fine = json.loads(fine_file.read_text())["runs"] if fine_file.exists() else []
 fig, axes = plt.subplots(1, 4, figsize=(10.0, 3.3), dpi=300, sharey=True)
 for ax, t in zip(axes, ["venus", "mars", "mercury", "jupiter"]):
     for s, ls in SEED_STYLE.items():
-        r = sorted([x for x in runs if x["planet"] == t and x["seed"] == s], key=lambda x: x["alpha"])
+        r = sorted([x for x in runs + fine if x["planet"] == t and x["seed"] == s], key=lambda x: x["alpha"])
         if not r:
             continue
         ax.plot([x["alpha"] for x in r], [x["val_auc"] for x in r], ls, color=SOFT, lw=1.2, label=f"seed {s}")
         for x in r:
             bad = x["S_test"] < TAU
-            ax.plot(x["alpha"], x["val_auc"], "o", ms=6 if bad else 4, color=CRITICAL if bad else INK,
+            ax.plot(x["alpha"], x["val_auc"], "o", ms=(6 if bad else 4) if x["alpha"] in alphas else (5 if bad else 3), color=CRITICAL if bad else INK,
                     mec="white", mew=0.8, zorder=3)
     sig = [np.mean([x["signal"] for x in runs if x["planet"] == t and x["alpha"] == a]) for a in alphas]
     ax.set_xticks(alphas, [f"{a:g}\n{v:.3f}" for a, v in zip(alphas, sig)], fontsize=7.5)
@@ -46,7 +48,7 @@ for ax, t in zip(axes, ["venus", "mars", "mercury", "jupiter"]):
     ax.grid(axis="y", color=GRID, lw=0.5)
 axes[0].set_ylabel("validation AUC", color=INK)
 axes[0].legend(frameon=False, fontsize=7.5, loc="lower left")
-fig.text(0.5, 0.01, "compression step a (top) and mean signal ratio (bottom); red: run flagged by the spread check",
+fig.text(0.5, 0.01, "compression step a (top) and mean signal ratio (bottom); red: run flagged by the spread check; unlabelled points: finer steps",
          ha="center", va="bottom", fontsize=8.5, color=SOFT)
 fig.tight_layout(pad=0.4, rect=(0, 0.06, 1, 1))
 fig.savefig(HERE / "fig_sweep.png", facecolor="white")
