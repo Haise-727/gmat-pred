@@ -507,8 +507,72 @@
   }
  },
  "note_same_seed": {
-  "corr_dv_V_saturn_uranus": 0.9999999972174985,
-  "explanation": "every target was generated with the same generator seed (42), so the uniform draws are the same numbers scaled by each target's bounds"
+  "corr_dv_V_after_biased_share": {
+   "mercury": {
+    "mercury": 1.0,
+    "venus": -0.0005,
+    "mars": 1.0,
+    "jupiter": -0.0005,
+    "saturn": -0.0114,
+    "uranus": -0.0114,
+    "neptune": -0.0114
+   },
+   "venus": {
+    "mercury": -0.0005,
+    "venus": 1.0,
+    "mars": -0.0005,
+    "jupiter": 1.0,
+    "saturn": 0.0078,
+    "uranus": 0.0078,
+    "neptune": 0.0078
+   },
+   "mars": {
+    "mercury": 1.0,
+    "venus": -0.0005,
+    "mars": 1.0,
+    "jupiter": -0.0005,
+    "saturn": -0.0114,
+    "uranus": -0.0114,
+    "neptune": -0.0114
+   },
+   "jupiter": {
+    "mercury": -0.0005,
+    "venus": 1.0,
+    "mars": -0.0005,
+    "jupiter": 1.0,
+    "saturn": 0.0078,
+    "uranus": 0.0078,
+    "neptune": 0.0078
+   },
+   "saturn": {
+    "mercury": -0.0114,
+    "venus": 0.0078,
+    "mars": -0.0114,
+    "jupiter": 0.0078,
+    "saturn": 1.0,
+    "uranus": 1.0,
+    "neptune": 1.0
+   },
+   "uranus": {
+    "mercury": -0.0114,
+    "venus": 0.0078,
+    "mars": -0.0114,
+    "jupiter": 0.0078,
+    "saturn": 1.0,
+    "uranus": 1.0,
+    "neptune": 1.0
+   },
+   "neptune": {
+    "mercury": -0.0114,
+    "venus": 0.0078,
+    "mars": -0.0114,
+    "jupiter": 0.0078,
+    "saturn": 1.0,
+    "uranus": 1.0,
+    "neptune": 1.0
+   }
+  },
+  "explanation": "every target was generated with the same generator seed (42); after the biased share the uniform draws are identical (scaled by each target's bounds) within the groups Mercury and Mars, Venus and Jupiter, and Saturn, Uranus and Neptune, and unrelated between groups"
  },
  "earth": {
   "mu": 398600.4418,

@@ -112,8 +112,9 @@ against GMAT R2026a (see the paper and `reports/gmat_crosscheck.json` in the cod
 - Dispersions: uniform (not Gaussian) offsets added to the nominal values. 35% of the
   missions of every planet target (the first 3,500 of each) were drawn from a much tighter,
   success-biased range to balance the classes; the Moon has no biased subset. Every target
-  was generated with the same generator seed (42), so the uniform draws are the same numbers
-  scaled by each target's bounds.
+  was generated with the same generator seed (42). After the biased share, the uniform draws
+  are the same numbers (scaled by each target's bounds) within the groups Mercury and Mars,
+  Venus and Jupiter, and Saturn, Uranus and Neptune, and unrelated between groups.
 
 | target | TOI_V nominal (km/s) | AOP nominal (deg) | dv_V half-width (m/s) | dv_N, dv_B half-width (m/s) | AOP half-width (deg) | INC half-width (deg) | success-biased share | propagation (days) | downsample factor | rows in full table |
 |---|---|---|---|---|---|---|---|---|---|---|

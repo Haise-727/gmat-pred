@@ -59,11 +59,16 @@ def main() -> int:
         print(f"{t:8} TOI_V {nom['TOI_V']:.5f} km/s  dv_V +-{half_v*1000:.3f} m/s  biased share "
               f"{first_loose/len(p):.3f}  prop {cfg.prop_days:.1f} d  ds {downsample_for(t)}")
     # identical offset draws across targets (same generator seed)
-    sat, ura = (params[params.target == x]["dv_V_offset"].to_numpy() for x in ("saturn", "uranus"))
+    # The biased first 35% use a different number of random draws per target, so after it the
+    # shared seed lines the draws up only within some groups of targets. Measure which.
+    planets = ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"]
+    rest = {x: params[params.target == x].sort_values("sim_id")["dv_V_offset"].to_numpy()[3500:] for x in planets}
+    corr = {a: {b: round(float(np.corrcoef(rest[a], rest[b])[0, 1]), 4) for b in planets} for a in planets}
     out["note_same_seed"] = dict(
-        corr_dv_V_saturn_uranus=float(np.corrcoef(sat, ura)[0, 1]),
-        explanation="every target was generated with the same generator seed (42), so the "
-                    "uniform draws are the same numbers scaled by each target's bounds")
+        corr_dv_V_after_biased_share=corr,
+        explanation="every target was generated with the same generator seed (42); after the biased "
+                    "share the uniform draws are identical (scaled by each target's bounds) within the groups "
+                    "Mercury and Mars, Venus and Jupiter, and Saturn, Uranus and Neptune, and unrelated between groups")
     out["earth"] = dict(mu=g.PLANET_REGISTRY["earth"]["mu"], radius_km=g.PLANET_REGISTRY["earth"]["radius"])
     out["sun_mu"] = g.SUN_MU
     out["integrator"] = dict(method="classical RK4, fixed step within each sub-step",
